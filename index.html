@@ -12,701 +12,143 @@
 <link rel="apple-touch-icon" href="favicon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f8f7f4;
-    --surface: #ffffff;
-    --ink: #16181d;
-    --muted: #5f6672;
-    --faint: #8c929c;
-    --line: #e5e2db;
-    --accent: #1d4ed8;
-    --accent-2: #1e40af;
-    --accent-soft: #e3ecfd;
-    --warm-soft: #f7e7e2;
-    --shadow: 0 1px 2px rgba(16,24,40,.04), 0 6px 20px rgba(16,24,40,.06);
+    --bg: #fdfdfb;
+    --text: #1a1a1a;
+    --muted: #595f66;
+    --faint: #8a8f96;
+    --line: #e7e5df;
+    --accent: #2c5282;
+    --tag-bg: #f1f2ee;
+    --max: 820px;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #0f1114;
-      --surface: #171a1f;
-      --ink: #eceae6;
-      --muted: #a4aab4;
-      --faint: #7b818b;
-      --line: #262a31;
-      --accent: #93c5fd;
-      --accent-2: #bfdbfe;
-      --accent-soft: #121c2e;
-      --warm-soft: #2c1c18;
-      --shadow: none;
+      --bg: #121316;
+      --text: #e9e8e3;
+      --muted: #a3a7ad;
+      --faint: #74787e;
+      --line: #292b2f;
+      --accent: #8fb3e0;
+      --tag-bg: #1d1f23;
     }
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 70px; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.65 "Inter", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.7 "Inter", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
   a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  h1, h2, h3, .serif { font-family: "Newsreader", Georgia, serif; font-weight: 500; }
 
   /* Nav */
-  nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
-  .brand { font-family: "Fraunces", serif; font-weight: 600; font-size: 20px; color: var(--ink); }
-  .brand span { color: var(--accent-2); }
-  nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; }
-  nav ul a { color: var(--muted); font-size: 14px; font-weight: 500; }
+  nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
+  nav .nav-name { font-family: "Newsreader", serif; font-weight: 600; font-size: 18px; color: var(--text); }
+  nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; overflow-x: auto; scrollbar-width: none; }
+  nav ul::-webkit-scrollbar { display: none; }
+  nav ul a { color: var(--muted); font-size: 14px; font-weight: 500; white-space: nowrap; }
   nav ul a:hover { color: var(--accent); text-decoration: none; }
+  nav ul a.active { color: var(--text); }
 
-  /* Hero */
-  .hero { padding: 64px 0 48px; display: grid; grid-template-columns: 1fr 320px; gap: 48px; align-items: start; }
-  .eyebrow { display: inline-block; font-size: 13px; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 4px 12px; border-radius: 999px; margin-bottom: 18px; }
-  h1 { font-family: "Fraunces", serif; font-weight: 600; font-size: 52px; line-height: 1.05; margin: 0 0 10px; letter-spacing: -.01em; }
-  .tagline { font-size: 19px; color: var(--muted); margin: 0 0 22px; max-width: 560px; }
-  .bio { margin: 0 0 26px; max-width: 600px; }
-  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
-  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 10px; font-size: 14px; font-weight: 500; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
-  .btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
-  .btn svg { width: 16px; height: 16px; fill: currentColor; flex: none; }
-  .btn.solid { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .btn.solid:hover { color: #fff; opacity: .92; }
-
-  .profile-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 24px; box-shadow: var(--shadow); text-align: center; }
-  .avatar { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; display: block; margin: 0 auto 14px; background: var(--accent-soft); }
-  .avatar-fb { width: 150px; height: 150px; border-radius: 50%; margin: 0 auto 14px; display: none; align-items: center; justify-content: center; background: var(--accent-soft); color: var(--accent); font: 600 48px "Fraunces", serif; }
-  .profile-card .name { font-weight: 600; margin: 0; }
-  .profile-card .aff { color: var(--muted); font-size: 14px; margin: 12px 0 18px; font-weight: 500; }
-  .metrics { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); padding-top: 16px; }
-  .metric b { display: block; font: 600 28px/1.1 "Fraunces", serif; color: var(--accent); }
-  .metric span { font-size: 12px; color: var(--muted); }
-  .metric + .metric { border-left: 1px solid var(--line); }
-  .metrics-note { font-size: 12px; color: var(--faint); margin: 12px 0 0; }
+  /* Intro */
+  .intro { padding: 64px 0 24px; display: grid; grid-template-columns: 1fr 180px; gap: 40px; align-items: start; }
+  .status { font-size: 13px; font-weight: 500; color: var(--accent); margin: 0 0 14px; }
+  h1 { font-size: 46px; line-height: 1.08; margin: 0 0 8px; letter-spacing: -.01em; }
+  .role { font-size: 18px; color: var(--muted); margin: 0 0 20px; }
+  .bio { margin: 0 0 20px; }
+  .metrics { font-size: 14px; color: var(--faint); margin: 0 0 18px; }
+  .metrics b { color: var(--text); font-weight: 600; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; }
+  .links a { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-weight: 500; }
+  .links a:hover { color: var(--accent); }
+  .links svg { width: 15px; height: 15px; fill: currentColor; }
+  .portrait { width: 100%; border-radius: 4px; display: block; background: var(--tag-bg); aspect-ratio: 1/1; object-fit: cover; }
+  .portrait-fb { width: 100%; aspect-ratio: 1/1; border-radius: 4px; display: none; align-items: center; justify-content: center; background: var(--tag-bg); color: var(--muted); font: 600 44px "Newsreader", serif; }
+  .affil { font-size: 13px; color: var(--faint); margin: 10px 0 0; text-align: center; }
 
   /* Sections */
-  section { padding: 56px 0; border-top: 1px solid var(--line); }
-  .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 26px; flex-wrap: wrap; }
-  h2 { font-family: "Fraunces", serif; font-weight: 600; font-size: 32px; margin: 0; letter-spacing: -.01em; }
-  .sec-sub { color: var(--muted); margin: 6px 0 0; }
+  section { padding: 44px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 15px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--faint); margin: 0 0 24px; font-family: "Inter", sans-serif; }
+  .sec-note { font-size: 14px; color: var(--muted); margin: -16px 0 22px; }
 
-  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
-  .chip { padding: 7px 14px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-size: 14px; font-weight: 500; }
+  /* Research */
+  .research-text { max-width: 660px; margin: 0; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .kw { font-size: 13px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
 
-  /* Featured research */
-  .featured { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 28px; }
-  a.feat { color: var(--ink); text-decoration: none; cursor: pointer; }
-  a.feat:hover { text-decoration: none; }
-  .feat .read { margin-top: 12px; font-size: 13px; font-weight: 600; color: var(--sec); transition: transform .22s ease; display: inline-block; }
-  a.feat:hover .read { transform: translateX(6px); }
-  .feat .status { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 6px; background: var(--warm-soft); color: var(--accent-2); margin-left: 4px; }
-  .feat { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px; box-shadow: var(--shadow); display: flex; flex-direction: column; }
-  .feat .kind { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-2); }
-  .feat h3 { font-size: 17px; line-height: 1.35; margin: 8px 0 10px; }
-  .feat p { color: var(--muted); font-size: 14px; margin: 0 0 14px; flex: 1; }
-  .feat .venue { font-size: 13px; color: var(--ink); font-weight: 500; }
-
-  /* Experience timeline */
-  .timeline { position: relative; padding-left: 28px; }
-  .timeline::before { content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px; background: var(--line); }
-  .tl-item { position: relative; padding-bottom: 28px; }
-  .tl-item:last-child { padding-bottom: 0; }
-  .tl-item::before { content: ""; position: absolute; left: -27px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--surface); border: 3px solid var(--accent); }
-  .tl-when { font-size: 13px; color: var(--faint); font-weight: 500; }
-  .tl-role { font-weight: 600; font-size: 17px; margin: 2px 0 0; }
-  .tl-org { color: var(--muted); margin: 0 0 8px; }
-  .tl-item ul { margin: 0; padding-left: 18px; color: var(--ink); }
-  .tl-item li { margin: 3px 0; }
-
-  /* Teaching */
-  .teach-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-  .teach { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
-  .teach h3 { font-size: 16px; margin: 0 0 4px; }
-  .teach .meta { font-size: 13px; color: var(--faint); margin-bottom: 8px; }
-  .teach p { margin: 0; color: var(--muted); font-size: 14px; }
-
-  /* Testimonials */
-  .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .quote { background: var(--warm-soft); border-radius: 16px; padding: 24px; position: relative; display: flex; flex-direction: column; }
-  .quote::before { content: "\201C"; font: 600 64px/1 "Fraunces", serif; color: var(--accent-2); opacity: .5; position: absolute; top: 10px; left: 18px; }
-  .quote p { margin: 28px 0 18px; flex: 1; }
-  .quote .who { font-weight: 600; font-size: 14px; }
-  .quote .who span { display: block; font-weight: 400; color: var(--muted); font-size: 13px; }
-
-  /* Teaching experience */
-  .mentor-stats { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 22px; }
-  .mstat { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 20px; min-width: 160px; }
-  .mstat b { display: block; font: 600 30px/1.1 "Fraunces", serif; color: var(--accent); }
-  .mstat span { font-size: 13px; color: var(--muted); }
-  .mentees { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-  .mentee { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 14px; }
-  .mentee-head { display: flex; align-items: center; gap: 14px; }
-  .initials { width: 46px; height: 46px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
-  .mentee-name { font-weight: 600; margin: 0; }
-  .mentee-pos { font-size: 13px; color: var(--muted); margin: 0; }
-  .mentee-taught { font-size: 14px; margin: 0; }
-  .mentee-taught b { color: var(--accent-2); font-weight: 600; }
-  .mentee blockquote { margin: 0; padding: 14px 16px; background: var(--warm-soft); border-radius: 12px; font-style: italic; position: relative; }
-  .mentee blockquote::before { content: "\201C"; font: 600 34px/1 "Fraunces", serif; color: var(--accent-2); opacity: .6; position: absolute; top: 4px; left: 10px; }
-  .mentee blockquote p { margin: 0 0 0 18px; }
+  /* Entries */
+  .entry { margin-bottom: 26px; }
+  .entry:last-child { margin-bottom: 0; }
+  .entry .when { font-size: 13px; color: var(--faint); margin: 0 0 2px; }
+  .entry .what { font-size: 17px; font-weight: 600; margin: 0; color: var(--text); font-family: "Newsreader", serif; }
+  .entry .where { font-size: 14px; color: var(--muted); margin: 2px 0 0; }
+  .entry ul { margin: 10px 0 0; padding-left: 18px; }
+  .entry li { margin: 4px 0; font-size: 15px; }
+  .entry .detail { font-size: 14px; color: var(--muted); margin: 6px 0 0; }
 
   /* Publications */
-  .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
-  .tab { border: 1px solid var(--line); background: var(--surface); color: var(--muted); padding: 6px 14px; border-radius: 999px; font: 500 13px "Inter", sans-serif; cursor: pointer; }
-  .tab.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-  .sort { font: 500 13px "Inter", sans-serif; color: var(--muted); background: none; border: none; cursor: pointer; padding: 6px 4px; }
+  .pub-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 10px; }
+  .tabs { display: flex; gap: 18px; flex-wrap: wrap; }
+  .tab { background: none; border: none; padding: 4px 0; font: 500 14px "Inter", sans-serif; color: var(--faint); cursor: pointer; border-bottom: 2px solid transparent; }
+  .tab:hover { color: var(--text); }
+  .tab.active { color: var(--text); border-bottom-color: var(--accent); }
+  .sort { background: none; border: none; font: 500 13px "Inter", sans-serif; color: var(--faint); cursor: pointer; padding: 4px 0; }
   .sort:hover { color: var(--accent); }
   .pubs { list-style: none; margin: 0; padding: 0; }
-  .pub { display: grid; grid-template-columns: 64px 1fr auto; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line); align-items: start; }
+  .pub { display: grid; grid-template-columns: 48px 1fr auto; gap: 18px; padding: 16px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
   .pub:last-child { border-bottom: none; }
-  .pub .year { font-weight: 600; color: var(--faint); font-size: 14px; padding-top: 2px; }
-  .pub .title { font-weight: 600; margin: 0 0 3px; line-height: 1.4; }
+  .pub .year { font-size: 13px; color: var(--faint); font-variant-numeric: tabular-nums; }
+  .pub .title { font-size: 16px; font-weight: 500; margin: 0 0 3px; line-height: 1.4; font-family: "Newsreader", serif; }
+  .pub .title a { color: var(--text); }
+  .pub .title a:hover { color: var(--accent); }
   .pub .authors { font-size: 14px; color: var(--muted); margin: 0; }
-  .pub .authors b { color: var(--ink); font-weight: 600; }
-  .pub .venue { font-size: 14px; margin: 3px 0 0; }
-  .pub .tags { display: inline-flex; gap: 6px; margin-left: 6px; flex-wrap: wrap; vertical-align: 1px; }
-  .tag { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); }
-  .tag.warn { background: var(--warm-soft); color: var(--accent-2); }
+  .pub .authors b { color: var(--text); font-weight: 600; }
+  .pub .venue { font-size: 14px; color: var(--muted); margin: 3px 0 0; font-style: italic; }
+  .pub .tags { display: inline-flex; gap: 6px; margin-left: 8px; flex-wrap: wrap; font-style: normal; }
+  .tag { font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 4px; background: var(--tag-bg); color: var(--muted); }
   .tag a { color: inherit; }
-  .cites { text-align: right; min-width: 70px; }
-  .cites b { display: block; font: 600 20px/1 "Fraunces", serif; }
-  .cites span { font-size: 11px; color: var(--faint); }
-
-  /* Education */
-  .edu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-  .edu { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
-  .edu .when { font-size: 13px; color: var(--faint); font-weight: 500; }
-  .edu h3 { margin: 4px 0 2px; font-size: 17px; }
-  .edu .school { color: var(--muted); margin: 0 0 10px; }
-  .edu p { margin: 4px 0 0; font-size: 14px; }
-
-  /* Projects, awards */
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
-  .list { list-style: none; margin: 0; padding: 0; }
-  .list li { padding: 12px 0; border-bottom: 1px solid var(--line); }
-  .list li:last-child { border-bottom: none; }
-  .list .k { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--accent-2); display: block; }
-  .h3small { font-size: 20px; font-family: "Fraunces", serif; font-weight: 600; margin: 0 0 12px; }
+  .tag a:hover { color: var(--accent); text-decoration: none; }
+  .cites { text-align: right; font-size: 13px; color: var(--faint); white-space: nowrap; }
+  .cites b { display: block; font-size: 16px; color: var(--text); font-family: "Newsreader", serif; font-weight: 600; }
 
   /* Contact */
-  .contact { background: var(--accent); color: #fff; border-radius: 20px; padding: 40px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 30px; align-items: center; }
-  @media (prefers-color-scheme: dark) { .contact { background: var(--accent-soft); color: var(--ink); } }
-  .contact h2 { color: inherit; }
-  .contact p { margin: 10px 0 0; opacity: .9; }
-  .contact .actions { justify-content: flex-end; }
-  .contact .btn { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.3); color: inherit; }
-  .contact .btn:hover { background: rgba(255,255,255,.2); color: inherit; }
+  .contact-body { font-size: 16px; max-width: 620px; }
+  .contact-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 16px; font-size: 14px; }
+  .contact-links a { color: var(--muted); font-weight: 500; }
+  .contact-links a:hover { color: var(--accent); }
 
-  footer { padding: 30px 0 50px; color: var(--faint); font-size: 13px; }
-  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  footer { border-top: 1px solid var(--line); padding: 28px 0 56px; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 13px; color: var(--faint); }
 
-  .hidden { display: none !important; }
-
-  /* ================= Colored section panels ================= */
-  :root { --sec: var(--accent); --sec-soft: var(--surface); }
-  #research     { --sec: #2563eb; --sec-soft: #eaf1fe; }
-  #experience   { --sec: #2563eb; --sec-soft: #eaf1fe; }
-  #teaching     { --sec: #2563eb; --sec-soft: #eaf1fe; }
-  #publications { --sec: #2563eb; --sec-soft: #eaf1fe; }
-  #education    { --sec: #2563eb; --sec-soft: #eaf1fe; }
-  #more         { --sec: #2563eb; --sec-soft: #eaf1fe; }
-  @media (prefers-color-scheme: dark) {
-    #research     { --sec: #93c5fd; --sec-soft: #121c2e; }
-    #experience   { --sec: #93c5fd; --sec-soft: #121c2e; }
-    #teaching     { --sec: #93c5fd; --sec-soft: #121c2e; }
-    #publications { --sec: #93c5fd; --sec-soft: #121c2e; }
-    #education    { --sec: #93c5fd; --sec-soft: #121c2e; }
-    #more         { --sec: #93c5fd; --sec-soft: #121c2e; }
-  }
-
-  .hero { background: linear-gradient(135deg, #efe9ff 0%, #eceefb 55%, #fbf1e3 100%); border-radius: 26px; padding: 48px 44px; margin-top: 28px; }
-  @media (prefers-color-scheme: dark) { .hero { background: linear-gradient(135deg, #1e1830 0%, #191b30 55%, #2a2011 100%); } }
-
-  section:not(#contact) {
-    background: var(--sec-soft);
-    border: 1px solid color-mix(in srgb, var(--sec) 18%, transparent);
-    border-radius: 24px;
-    padding: 40px 40px 44px;
-    margin: 26px 0;
-  }
-  section:not(#contact) h2, .h3small { color: var(--sec); display: flex; align-items: center; gap: 12px; }
-  section:not(#contact) h2::before { content: ""; width: 6px; height: 28px; border-radius: 4px; background: var(--sec); }
-  .sec-sub { color: var(--muted); }
-
-  .chip { border-color: color-mix(in srgb, var(--sec) 30%, transparent); color: var(--sec); }
-  .feat { border-top: 4px solid var(--sec); }
-  .feat .kind { color: var(--sec); }
-  .tl-item::before { border-color: var(--sec); }
-  .timeline::before { background: color-mix(in srgb, var(--sec) 30%, transparent); }
-  .tl-item { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin-bottom: 14px; }
-  .tl-item::before { top: 24px; left: -27px; }
-  .initials { background: color-mix(in srgb, var(--sec) 16%, transparent); color: var(--sec); }
-  .mentee-taught b { color: var(--sec); }
-  .mstat b { color: var(--sec); }
-  .pubs { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 4px 22px; }
-  .tag { background: color-mix(in srgb, var(--sec) 14%, transparent); color: var(--sec); }
-  .tab.active { background: var(--sec); border-color: var(--sec); color: #fff; }
-  @media (prefers-color-scheme: dark) { .tab.active { color: #111; } }
-  .cites b { color: var(--sec); }
-  .edu { border-top: 4px solid var(--sec); }
-  .edu .when { color: var(--sec); }
-  #more .two > div { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; }
-  .list .k { color: var(--sec); }
-
-  /* ================= Hover effects ================= */
-  .btn, .chip, .feat, .tl-item, .mentee, .mstat, .edu, .pub, .list li,
-  #more .two > div, .tab, .profile-card, .contact .btn {
-    transition: transform .22s ease, box-shadow .22s ease, background-color .22s ease,
-                border-color .22s ease, color .22s ease;
-  }
-  /* Buttons */
-  .btn:hover { transform: translateY(-5px) scale(1.08); box-shadow: 0 12px 26px rgba(37,99,235,.35); background: var(--accent); border-color: var(--accent); color: #fff; }
-  .btn.solid:hover { background: var(--accent-2); border-color: var(--accent-2); box-shadow: 0 12px 26px rgba(37,99,235,.4); }
-  .contact .btn:hover { background: #fff; color: var(--accent); transform: translateY(-5px) scale(1.08); }
-  /* Chips fill with the section color */
-  .chip:hover { background: var(--sec); color: #fff; border-color: var(--sec); transform: translateY(-4px) scale(1.1); box-shadow: 0 8px 18px color-mix(in srgb, var(--sec) 40%, transparent); }
-  /* Cards zoom, lift high and fill with the section color */
-  .feat, .tl-item, .mentee, .mstat, .edu, #more .two > div, .profile-card { position: relative; }
-  .feat:hover, .tl-item:hover, .mentee:hover, .mstat:hover, .edu:hover, #more .two > div:hover, .profile-card:hover {
-    transform: translateY(-12px) scale(1.04);
-    z-index: 2;
-    border-color: var(--sec);
-    background: linear-gradient(160deg, color-mix(in srgb, var(--sec) 18%, var(--surface)) 0%, var(--surface) 75%);
-    box-shadow: 0 24px 48px color-mix(in srgb, var(--sec) 38%, transparent);
-  }
-  .feat:hover h3, .edu:hover h3, .tl-item:hover .tl-role, .mentee:hover .mentee-name { color: var(--sec); }
-  .feat:hover .kind, .edu:hover .when { letter-spacing: .1em; }
-  /* Publication rows and list items highlight */
-  .pub { border-radius: 12px; padding: 18px 12px; }
-  .pub:hover { background: color-mix(in srgb, var(--sec) 16%, transparent); transform: translateX(10px) scale(1.015); box-shadow: inset 4px 0 0 var(--sec); }
-  .pub:hover .title { color: var(--sec); }
-  .list li { border-radius: 8px; padding-left: 8px; padding-right: 8px; }
-  .list li:hover { color: var(--sec); background: color-mix(in srgb, var(--sec) 12%, transparent); transform: translateX(10px) scale(1.02); }
-  .tab:hover { border-color: var(--sec); color: var(--sec); transform: translateY(-3px) scale(1.06); }
-  .tab.active:hover { color: #fff; }
-  nav ul a { position: relative; }
-  nav ul a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; background: var(--accent-2); transform: scaleX(0); transition: transform .22s ease; }
-  nav ul a:hover::after { transform: scaleX(1); }
-
-  /* Paper links in the publication list */
-  .pub .title a { color: inherit; text-decoration: none; }
-  .pub .title a::after { content: " \2197"; font-size: 13px; opacity: 0; transition: opacity .2s ease; }
-  .pub:hover .title a::after { opacity: 1; }
-  .tag a:hover { text-decoration: none; }
-  .tag.link { transition: background-color .2s ease, color .2s ease, transform .2s ease; }
-  .tag.link:hover { background: var(--sec); color: #fff; transform: scale(1.08); }
-  @media (prefers-color-scheme: dark) { .tag.link:hover { color: #111; } }
-
-  @media (prefers-reduced-motion: reduce) {
-    * { transition: none !important; }
-    .btn:hover, .chip:hover, .feat:hover, .tl-item:hover, .mentee:hover, .mstat:hover, .edu:hover,
-    .pub:hover, .list li:hover, #more .two > div:hover, .tab:hover, .profile-card:hover { transform: none; }
-  }
-
-  /* ================= Resting shadows under every box ================= */
-  .feat, .tl-item, .mentee, .mstat, .edu, #more .two > div, .pubs, .profile-card {
-    box-shadow: 0 6px 16px color-mix(in srgb, var(--sec) 16%, transparent),
-                0 2px 4px rgba(16,24,40,.06);
-  }
-  .btn, .tab { box-shadow: 0 3px 8px rgba(16,24,40,.10); }
-  .chip { box-shadow: 0 3px 8px color-mix(in srgb, var(--sec) 18%, transparent); }
-  section:not(#contact) { box-shadow: 0 10px 28px color-mix(in srgb, var(--sec) 12%, transparent); }
-  .hero { box-shadow: 0 12px 32px rgba(37,99,235,.10); }
-  .contact { box-shadow: 0 14px 34px rgba(37,99,235,.28); }
-  @media (prefers-color-scheme: dark) {
-    .feat, .tl-item, .mentee, .mstat, .edu, #more .two > div, .pubs, .profile-card,
-    .btn, .tab, .chip, section:not(#contact), .hero, .contact { box-shadow: 0 6px 18px rgba(0,0,0,.45); }
-  }
-
-  /* ================= Separate pages ================= */
-  main { min-height: calc(100vh - 160px); }
-  .page-hidden { display: none !important; }
-  .page-in { animation: pageIn .45s ease both; }
-  @keyframes pageIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-  @media (prefers-reduced-motion: reduce) { .page-in { animation: none; } }
-
-  /* ================= Big menu buttons ================= */
-  nav .wrap { height: auto; flex-direction: column; justify-content: center; gap: 12px; padding-top: 14px; padding-bottom: 14px; }
-  .brand { font-size: 26px; }
-  nav ul { gap: 10px; flex-wrap: wrap; justify-content: center; }
-  nav ul a {
-    display: inline-block; font-size: 16px; font-weight: 600; color: var(--ink);
-    padding: 10px 20px; border-radius: 999px; background: var(--surface);
-    border: 1px solid var(--line); box-shadow: 0 3px 8px rgba(16,24,40,.08);
-    transition: transform .22s ease, background-color .22s ease, color .22s ease, box-shadow .22s ease, border-color .22s ease;
-  }
-  nav ul a::after { display: none; }
-  nav ul a:hover { transform: translateY(-3px) scale(1.07); background: var(--accent-2); border-color: var(--accent-2); color: #fff; box-shadow: 0 10px 22px rgba(37,99,235,.35); }
-  nav ul a.active { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 8px 18px rgba(37,99,235,.3); }
-  @media (prefers-color-scheme: dark) { nav ul a.active, nav ul a:hover { color: #111; } }
-  @media (max-width: 860px) {
-    nav ul { flex-wrap: nowrap; justify-content: flex-start; }
-    nav ul a { font-size: 14px; padding: 8px 15px; }
-    .brand { font-size: 22px; }
-  }
-
-  /* ================= Explore tiles on the home page ================= */
-  .tiles { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
-  .tiles > .tile { grid-column: span 2; }
-  .tiles > .tile:nth-child(4) { grid-column: 2 / 4; }
-  .tiles > .tile:nth-child(5) { grid-column: 4 / 6; }
-  .tiles.four { grid-template-columns: repeat(4, 1fr); }
-  .tiles.four > .tile, .tiles.four > .tile:nth-child(4), .tiles.four > .tile:nth-child(5) { grid-column: span 2; }
-  .tile {
-    --c: var(--accent);
-    display: flex; flex-direction: column; gap: 6px; padding: 24px; border-radius: 18px;
-    background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--c);
-    color: var(--ink); box-shadow: 0 6px 16px color-mix(in srgb, var(--c) 16%, transparent);
-    transition: transform .22s ease, box-shadow .22s ease, background-color .22s ease;
-  }
-  .tile:hover { text-decoration: none; transform: translateY(-12px) scale(1.04); box-shadow: 0 24px 48px color-mix(in srgb, var(--c) 38%, transparent);
-    background: linear-gradient(160deg, color-mix(in srgb, var(--c) 18%, var(--surface)) 0%, var(--surface) 75%); }
-  .tile .ico { width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--c) 15%, transparent); margin-bottom: 6px; }
-  .tile .ico svg { width: 26px; height: 26px; fill: var(--c); }
-  .tile b { font-family: "Fraunces", serif; font-size: 22px; color: var(--c); }
-  .tile span:not(.ico) { color: var(--muted); font-size: 14px; flex: 1; }
-  .tile em { font-style: normal; font-weight: 600; font-size: 14px; color: var(--c); transition: transform .22s ease; }
-  .tile:hover em { transform: translateX(6px); }
-  .t-research { --c: #2563eb; } .t-experience { --c: #2563eb; } .t-teaching { --c: #2563eb; }
-  .t-publications { --c: #2563eb; } .t-education { --c: #2563eb; } .t-projects { --c: #2563eb; }
-  @media (prefers-color-scheme: dark) {
-    .t-research { --c: #93c5fd; } .t-experience { --c: #93c5fd; } .t-teaching { --c: #93c5fd; }
-    .t-publications { --c: #93c5fd; } .t-education { --c: #93c5fd; } .t-projects { --c: #93c5fd; }
-  }
-  @media (max-width: 860px) { .tiles { grid-template-columns: 1fr 1fr; } .tiles > .tile, .tiles > .tile:nth-child(4) { grid-column: auto; } .tiles > .tile:nth-child(5) { grid-column: 1 / -1; } }
-  @media (max-width: 520px) { .tiles { grid-template-columns: 1fr; } .tiles > .tile:nth-child(5) { grid-column: auto; } }
-
-  /* ================= Previous / Next buttons ================= */
-  .pager { display: flex; justify-content: space-between; gap: 12px; margin: 10px 0 30px; flex-wrap: wrap; }
-  .pager a {
-    display: inline-flex; align-items: center; gap: 8px; padding: 14px 22px; border-radius: 14px;
-    background: var(--surface); border: 1px solid var(--line); color: var(--ink); font-weight: 600;
-    box-shadow: 0 6px 16px rgba(16,24,40,.08); transition: transform .22s ease, background-color .22s ease, color .22s ease;
-  }
-  .pager a small { display: block; font-weight: 500; font-size: 12px; color: var(--muted); }
-  .pager a:hover { text-decoration: none; transform: translateY(-5px) scale(1.05); background: var(--accent); color: #fff; }
-  .pager a:hover small { color: rgba(255,255,255,.8); }
-  .pager .next { margin-left: auto; text-align: right; }
-
-  /* ================= Wider layout for big screens ================= */
-  .wrap { max-width: 1340px; padding-left: 32px; padding-right: 32px; }
-  @media (min-width: 1200px) {
-    body { font-size: 17px; }
-    .hero { grid-template-columns: 1fr 340px !important; gap: 56px !important; padding: 60px 64px !important; }
-    .avatar, .avatar-fb { width: 180px; height: 180px; }
-    .avatar-fb { font-size: 58px; }
-    .hero .tagline { font-size: 21px; max-width: none; }
-    section:not(#contact) { padding: 48px 56px 54px; }
-    .featured { grid-template-columns: repeat(4, 1fr); gap: 20px; }
-    .tiles { gap: 22px; }
-    .feat h3 { font-size: 17px; }
-    .contact { padding: 48px 56px; }
-  }
-  @media (max-width: 860px) { .wrap { padding-left: 16px; padding-right: 16px; } }
-
-  /* ================= Home page polish ================= */
-  #latest { --sec: #2563eb; --sec-soft: #eaf1fe; }
-  @media (prefers-color-scheme: dark) { #latest { --sec: #93c5fd; --sec-soft: #121c2e; } }
-  .hero { position: relative; overflow: hidden; }
-  .hero > * { position: relative; z-index: 1; }
-  .hero::before, .hero::after { content: ""; position: absolute; border-radius: 50%; filter: blur(60px); opacity: .55; z-index: 0; pointer-events: none; }
-  .hero::before { width: 340px; height: 340px; background: #c4b5fd; top: -120px; left: -80px; }
-  .hero::after  { width: 300px; height: 300px; background: #c4b5fd; bottom: -140px; right: 180px; }
-  @media (prefers-color-scheme: dark) { .hero::before, .hero::after { opacity: .18; } }
-  .hero h1 { background: linear-gradient(90deg, #1e40af 0%, #2563eb 50%, #1e40af 100%); -webkit-background-clip: text; background-clip: text; color: transparent; font-size: 56px; }
-  .eyebrow { display: inline-flex; align-items: center; gap: 8px; background: var(--surface); box-shadow: 0 3px 10px rgba(16,24,40,.08); }
-  .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #16a34a; animation: pulse 2s infinite; }
-  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(22,163,74,.6); } 70% { box-shadow: 0 0 0 8px rgba(22,163,74,0); } 100% { box-shadow: 0 0 0 0 rgba(22,163,74,0); } }
-  .bio { text-align: justify; hyphens: auto; max-width: none; }
-  .avatar, .avatar-fb { box-shadow: 0 0 0 5px var(--surface), 0 0 0 8px var(--accent), 0 10px 26px rgba(37,99,235,.25); }
-  .profile-card { padding-top: 30px; }
-  .tile { align-items: center; text-align: center; padding: 28px 22px; }
-  .tile .ico { width: 58px; height: 58px; border-radius: 18px; }
-  .tile .ico svg { width: 30px; height: 30px; }
-  .tile span:not(.ico) { min-height: 2.9em; }
-  .tile em { margin-top: 4px; padding: 6px 16px; border-radius: 999px; background: color-mix(in srgb, var(--c) 12%, transparent); }
-  .tile:hover em { transform: none; background: var(--c); color: #fff; }
-  .contact .actions { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
-  .contact .actions .btn { grid-column: span 2; }
-  .contact .actions .btn:nth-child(-n+2) { grid-column: span 3; }
-  .contact .actions .btn:nth-child(6) { grid-column: 2 / 6; }
-  @media (max-width: 520px) { .contact .actions { grid-template-columns: 1fr; } .contact .actions .btn, .contact .actions .btn:nth-child(-n+2) { grid-column: auto; } }
-  .contact .btn { justify-content: center; text-align: center; white-space: nowrap; padding-left: 8px; padding-right: 8px; font-size: 13.5px; }
-  @media (max-width: 860px) { .hero h1 { font-size: 40px; } .bio { text-align: left; } }
-
-  /* Explore shown on every page: the current page's tile is marked */
-  .tile.current {
-    position: relative; z-index: 2;
-    background: linear-gradient(160deg, color-mix(in srgb, var(--c) 22%, var(--surface)) 0%, color-mix(in srgb, var(--c) 6%, var(--surface)) 100%);
-    border: 2px solid var(--c); border-top-width: 6px;
-    transform: translateY(-8px) scale(1.04);
-    animation: hereGlow 2.4s ease-in-out infinite;
-  }
-  @keyframes hereGlow {
-    0%, 100% { box-shadow: 0 16px 36px color-mix(in srgb, var(--c) 30%, transparent), 0 0 0 0 color-mix(in srgb, var(--c) 35%, transparent); }
-    50%      { box-shadow: 0 22px 46px color-mix(in srgb, var(--c) 40%, transparent), 0 0 0 10px color-mix(in srgb, var(--c) 0%, transparent); }
-  }
-  .tile.current::before {
-    content: "Current page"; position: absolute; top: 12px; right: 12px;
-    font: 700 10px "Inter", sans-serif; letter-spacing: .08em; text-transform: uppercase;
-    color: #fff; background: var(--c); padding: 4px 9px; border-radius: 999px;
-  }
-  .tile.current .ico { background: var(--c); box-shadow: 0 8px 18px color-mix(in srgb, var(--c) 40%, transparent); }
-  .tile.current .ico svg { fill: #fff; }
-  .tile.current b { font-size: 25px; }
-  .tile.current span:not(.ico) { color: var(--ink); }
-  .tile.current em { background: var(--c); color: #fff; padding: 7px 18px; box-shadow: 0 6px 14px color-mix(in srgb, var(--c) 35%, transparent); }
-  .tile.current em::before { content: "\25CF  "; font-size: 10px; vertical-align: 2px; }
-  .tile.current:hover { transform: translateY(-12px) scale(1.06); }
-  @media (prefers-color-scheme: dark) { .tile.current em, .tile.current::before { color: #111; } .tile.current .ico svg { fill: #111; } }
-  @media (prefers-reduced-motion: reduce) { .tile.current { animation: none; } }
-
-  /* ================= Make the page feel alive ================= */
-  /* Intro background slowly drifts */
-  .hero { background-size: 220% 220% !important; animation: heroShift 16s ease-in-out infinite alternate; }
-  @keyframes heroShift { 0% { background-position: 0% 30%; } 100% { background-position: 100% 70%; } }
-  .hero::before { animation: blobA 14s ease-in-out infinite alternate; }
-  .hero::after  { animation: blobB 18s ease-in-out infinite alternate; }
-  @keyframes blobA { 0% { transform: translate(0,0) scale(1); } 100% { transform: translate(160px,60px) scale(1.25); } }
-  @keyframes blobB { 0% { transform: translate(0,0) scale(1); } 100% { transform: translate(-200px,-50px) scale(1.2); } }
-
-  /* Profile photo gently floats, explore icons bob */
-  .avatar, .avatar-fb { animation: floaty 6s ease-in-out infinite; }
-  @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-  .tile .ico { animation: bob 3.6s ease-in-out infinite; }
-  .tile:nth-child(2) .ico { animation-delay: .4s; } .tile:nth-child(3) .ico { animation-delay: .8s; }
-  .tile:nth-child(4) .ico { animation-delay: 1.2s; } .tile:nth-child(5) .ico { animation-delay: 1.6s; } .tile:nth-child(6) .ico { animation-delay: 2s; }
-  @keyframes bob { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-6px) rotate(-4deg); } }
-
-  /* Section heading bar grows in */
-  section:not(#contact) h2::before { animation: barGrow 1.2s ease both; transform-origin: bottom; }
-  @keyframes barGrow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-
-  /* Things rise into view as you scroll */
-  .reveal { opacity: 0; scale: .92; }
-  .reveal.in { opacity: 1; scale: 1; transition: opacity .7s ease, scale .7s cubic-bezier(.2,.7,.2,1) !important; }
-
-  /* ---------- Everything gently moving ---------- */
-  /* Cards softly float up and down (uses `translate`, so hover zoom still works) */
-  .feat, .tile, .edu, .tl-item, #more .two > div, .mentee, .profile-card { animation: drift 6s ease-in-out infinite; }
-  @keyframes drift { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
-  .featured > :nth-child(2), .tiles > :nth-child(2), .edu-grid > :nth-child(2), .timeline > :nth-child(2), .two > :nth-child(2) { animation-delay: -1.5s; }
-  .featured > :nth-child(3), .tiles > :nth-child(3) { animation-delay: -3s; }
-  .featured > :nth-child(4), .tiles > :nth-child(4) { animation-delay: -4.5s; }
-  .tiles > :nth-child(5) { animation-delay: -2.2s; } .tiles > :nth-child(6) { animation-delay: -3.7s; }
-  .tile.current { animation: hereGlow 2.4s ease-in-out infinite, drift 6s ease-in-out infinite; }
-
-  /* A soft light sweeps across the cards */
-  .feat, .tile { overflow: hidden; }
-  @media (prefers-color-scheme: dark) { .feat::after, .tile::after { background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.08) 50%, transparent 65%); } }
-  .featured > :nth-child(2)::after, .tiles > :nth-child(2)::after { animation-delay: .9s; }
-  .featured > :nth-child(3)::after, .tiles > :nth-child(3)::after { animation-delay: 1.8s; }
-  .featured > :nth-child(4)::after, .tiles > :nth-child(4)::after { animation-delay: 2.7s; }
-  .tiles > :nth-child(5)::after { animation-delay: 3.6s; } .tiles > :nth-child(6)::after { animation-delay: 4.5s; }
-  @keyframes shimmer { 0%, 55% { transform: translateX(-130%); } 100% { transform: translateX(130%); } }
-
-  /* Colour flows along the top edge of paper and explore cards */
-  .feat { border-top: 1px solid var(--line); }
-  .feat::before {
-    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 5px;
-    background: var(--sec);
-  }
-  .tile { border-top: 1px solid var(--line); }
-  .tile { background-image: linear-gradient(var(--c), var(--c)); background-size: 100% 5px; background-repeat: no-repeat; background-position: 0 0; }
-  .tile.current { animation: hereGlow 2.4s ease-in-out infinite, drift 6s ease-in-out infinite; }
-  @keyframes flow { from { background-position: 0% 0; } to { background-position: 300% 0; } }
-  @keyframes flowTop { from { background-position: 0% 0; } to { background-position: 300% 0; } }
-
-  /* Research chips bob, each at its own pace */
-  .chip { animation: chipBob 4s ease-in-out infinite; }
-  .chip:nth-child(2n) { animation-delay: -1s; } .chip:nth-child(3n) { animation-delay: -2s; } .chip:nth-child(5n) { animation-delay: -3s; }
-  @keyframes chipBob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -4px; } }
-
-  /* Little details that keep moving */
-  .feat .read { animation: nudge 2.2s ease-in-out infinite; }
-  @keyframes nudge { 0%, 100% { translate: 0 0; } 50% { translate: 5px 0; } }
-  .tl-item::before { animation: dotPulse 2.4s ease-in-out infinite; }
-  @keyframes dotPulse { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--sec) 45%, transparent); } 50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--sec) 0%, transparent); } }
-  nav ul a.active { animation: navGlow 2.6s ease-in-out infinite; }
-  @keyframes navGlow { 0%, 100% { box-shadow: 0 6px 14px rgba(37,99,235,.25); } 50% { box-shadow: 0 8px 24px rgba(37,99,235,.5), 0 0 0 4px rgba(37,99,235,.12); } }
-  @keyframes btnShine { 0%, 50% { background-position: 130% 0; } 100% { background-position: -30% 0; } }
-  .metric b { animation: numGlow 3s ease-in-out infinite; }
-  @keyframes numGlow { 0%, 100% { text-shadow: none; } 50% { text-shadow: 0 0 14px color-mix(in srgb, var(--accent) 45%, transparent); } }
-  @keyframes contactSheen { from { background-position: 0% 0; } to { background-position: 100% 0; } }
-
-  /* ---------- Extra life ---------- */
-  nav, main, footer { position: relative; z-index: 1; }
-  nav { z-index: 20; position: sticky; }
-
-
-  /* Name color keeps flowing */
-  .hero h1 { background-size: 250% 100% !important; animation: nameFlow 6s ease-in-out infinite alternate; }
-  @keyframes nameFlow { from { background-position: 0% 0; } to { background-position: 100% 0; } }
-
-
-  /* Section titles: letters gently wave */
-  section h2 .w { display: inline-block; animation: wave 3.2s ease-in-out infinite; }
-  @keyframes wave { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-5px); } }
-
-
-  /* Ripple when clicking buttons and cards */
-  .ripple { position: absolute; border-radius: 50%; pointer-events: none; background: rgba(255,255,255,.55); transform: scale(0); animation: rip .7s ease-out forwards; }
-  @keyframes rip { to { transform: scale(4); opacity: 0; } }
-
-  /* Section panels breathe softly */
-  section:not(#contact) { animation: breathe 7s ease-in-out infinite; }
-  @keyframes breathe { 0%, 100% { box-shadow: 0 10px 28px color-mix(in srgb, var(--sec) 10%, transparent); } 50% { box-shadow: 0 16px 42px color-mix(in srgb, var(--sec) 22%, transparent); } }
-
-
-  /* Hovered card or button stays still: it zooms and highlights but stops floating */
-  .feat:hover, .tile:hover, .edu:hover, .tl-item:hover, #more .two > div:hover, .mentee:hover, .profile-card:hover,
-  .chip:hover, .btn:hover, .pub:hover, nav ul a:hover {
-    animation-play-state: paused !important;
-  }
-  .feat:hover *, .feat:hover::before, .feat:hover::after, .tile:hover *, .tile:hover::after,
-  .edu:hover *, .tl-item:hover::before, .profile-card:hover * { animation-play-state: paused !important; }
-
-  @media (prefers-reduced-motion: reduce) {
-    .hero h1, .tagline .caret, section h2 .w, section:not(#contact) { animation: none !important; }
-    .feat, .tile, .edu, .tl-item, #more .two > div, .mentee, .profile-card, .chip, .feat .read, .tl-item::before,
-    nav ul a.active, .btn.solid, .metric b, .contact, .feat::before, .feat::after, .tile::after { animation: none !important; }
-    .hero, .hero::before, .hero::after, .avatar, .avatar-fb, .tile .ico, section h2::before { animation: none !important; }
-    .reveal { opacity: 1; scale: 1; }
-  }
-
-  /* ================= Intro box: plain grey, no colors ================= */
-  .hero { background: #eceef1 !important; background-image: none !important; border: 1px solid #dfe2e7; animation: none !important;
-          box-shadow: 0 10px 28px rgba(16,24,40,.08) !important; }
-  .hero::before, .hero::after { display: none !important; }
-  @media (prefers-color-scheme: dark) { .hero { background: #1e2026 !important; border-color: #2a2d34; } }
-
-  #explore { --sec: #2563eb; --sec-soft: #eaf1fe; }
-  @media (prefers-color-scheme: dark) { #explore { --sec: #93c5fd; --sec-soft: #121c2e; } }
-  /* ================= Whole site stays still (hover zoom and number count-up remain) ================= */
-  body.still main *, body.still main *::before, body.still main *::after,
-  body.still nav ul a { animation: none !important; }
-  body.still .reveal { opacity: 1 !important; scale: 1 !important; }
-
-  /* Teaching cards: photo, current position, contact links */
-  .mentee blockquote { background: color-mix(in srgb, var(--sec) 8%, var(--surface)); border-left: 3px solid var(--sec); }
-  .mentee blockquote::before { color: var(--sec); }
-  .mentee-photo { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; flex: none; box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--sec); }
-  .mentee .initials { width: 64px; height: 64px; font-size: 20px; }
-  .mentee-now { margin: 2px 0 0; font-size: 14px; font-weight: 600; color: var(--sec); }
-  .mentee-links { display: flex; gap: 8px; margin-top: auto; padding-top: 4px; }
-  .mentee-links a { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600;
-    background: color-mix(in srgb, var(--sec) 10%, transparent); color: var(--sec); transition: background-color .2s, color .2s, transform .2s; }
-  .mentee-links a:hover { background: var(--sec); color: #fff; text-decoration: none; transform: translateY(-2px); }
-  .mentee-links svg { width: 14px; height: 14px; fill: currentColor; }
-  .mentees { grid-template-columns: repeat(3, 1fr) !important; }
-  @media (min-width: 1001px) { .mentees > .mentee:last-child:nth-child(3n+1) { grid-column: 2; } }
-  @media (max-width: 1000px) { .mentees { grid-template-columns: 1fr 1fr !important; } }
-  @media (max-width: 640px) { .mentees { grid-template-columns: 1fr !important; } }
-
-  /* Research interest boxes */
-  .interests-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-  .interest { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--sec); border-radius: 16px; padding: 22px 20px;
-    box-shadow: 0 6px 16px color-mix(in srgb, var(--sec) 12%, transparent); transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
-  .interest:hover { transform: translateY(-8px) scale(1.03); border-color: var(--sec); box-shadow: 0 18px 36px color-mix(in srgb, var(--sec) 28%, transparent); }
-  .interest .ico { width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center;
-    background: color-mix(in srgb, var(--sec) 12%, transparent); margin-bottom: 14px; transition: background-color .22s; }
-  .interest .ico svg { width: 26px; height: 26px; fill: var(--sec); transition: fill .22s; }
-  .interest:hover .ico { background: var(--sec); }
-  .interest:hover .ico svg { fill: #fff; }
-  .interest h3 { margin: 0 0 8px; font-size: 17px; line-height: 1.3; color: var(--ink); }
-  .interest p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.55; }
-  @media (max-width: 1000px) { .interests-grid { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 560px) { .interests-grid { grid-template-columns: 1fr; } }
-
-  /* Project cards */
-  .proj-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 30px; }
-  @media (min-width: 1001px) { .proj-grid > .proj:last-child:nth-child(3n+1) { grid-column: 2; } }
-  .proj { display: flex; flex-direction: column; gap: 6px; background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--sec);
-    border-radius: 14px; padding: 18px 18px 16px; color: var(--ink); box-shadow: 0 6px 16px color-mix(in srgb, var(--sec) 10%, transparent);
-    transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
-  a.proj:hover { text-decoration: none; transform: translateY(-6px) scale(1.02); border-color: var(--sec); box-shadow: 0 16px 32px color-mix(in srgb, var(--sec) 26%, transparent); }
-  .proj .k { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--sec); }
-  .proj h4 { margin: 0; font-size: 16px; line-height: 1.3; }
-  .proj p { margin: 0; font-size: 14px; color: var(--muted); flex: 1; }
-  .proj .gh { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--sec); }
-  .proj .gh svg { width: 15px; height: 15px; fill: currentColor; }
-  .proj .gh.muted { color: var(--faint); font-weight: 500; }
-  .awards-box { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; }
-  #more .sec-head .btn { align-self: center; }
-  @media (max-width: 1000px) { .proj-grid { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 600px) { .proj-grid { grid-template-columns: 1fr; } }
-
-  /* Award cards with certificate images + full-size viewer */
-  .awards-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
-  .award { margin: 0; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
-    box-shadow: 0 6px 16px color-mix(in srgb, var(--sec) 10%, transparent); transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
-  .award:hover { transform: translateY(-6px); border-color: var(--sec); box-shadow: 0 16px 32px color-mix(in srgb, var(--sec) 24%, transparent); }
-  .award-thumb { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; padding: 0; border: 0; cursor: zoom-in;
-    background: color-mix(in srgb, var(--sec) 8%, var(--surface)); border-bottom: 1px solid var(--line); }
-  .award-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .award-thumb .ph { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
-    color: var(--sec); font: 600 12px "Inter", sans-serif; }
-  .award-thumb .ph svg { width: 34px; height: 34px; fill: currentColor; opacity: .7; }
-  .award.noimg .award-thumb { cursor: default; }
-  .award.noimg img { display: none; }
-  .award.noimg .ph { display: flex; }
-  .award figcaption { padding: 12px 14px 14px; font-size: 14px; line-height: 1.45; }
-  .award figcaption .k { display: block; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--sec); margin-bottom: 4px; }
-  #lightbox { position: fixed; inset: 0; z-index: 10000; display: none; align-items: center; justify-content: center; padding: 24px;
-    background: rgba(10,14,25,.82); cursor: zoom-out; }
-  #lightbox.open { display: flex; }
-  #lightbox figure { margin: 0; max-width: 92vw; max-height: 90vh; text-align: center; }
-  #lightbox img { max-width: 92vw; max-height: 80vh; border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,.5); background: #fff; }
-  #lightbox figcaption { color: #e5e7eb; margin-top: 12px; font-size: 15px; }
-  #lightbox .x { position: absolute; top: 16px; right: 20px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(255,255,255,.15);
-    color: #fff; font-size: 24px; cursor: pointer; }
-  @media (max-width: 1100px) { .awards-grid { grid-template-columns: repeat(3, 1fr); } }
-  @media (max-width: 700px) { .awards-grid { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 440px) { .awards-grid { grid-template-columns: 1fr; } }
-
-  /* Contact page: contact box first, Explore below it */
-  body.on-contact main { display: flex; flex-direction: column; }
-  body.on-contact #contact { order: -1; margin-top: 28px; }
-
-  /* Keep hero buttons on one row on desktop */
-  .hero { grid-template-columns: 1fr 280px; gap: 36px; }
-  .hero .actions { flex-wrap: nowrap; gap: 8px; }
-  .hero .actions .btn { padding: 8px 13px; font-size: 13.5px; white-space: nowrap; }
-
-  @media (max-width: 860px) {
-    .hero { grid-template-columns: 1fr; }
-    .hero .actions { flex-wrap: wrap; }
-    .hero { padding: 28px 20px; }
-    section:not(#contact) { padding: 26px 18px 28px; border-radius: 18px; }
-    .pubs { padding: 2px 14px; }
-  }
-
-  @media (max-width: 860px) {
-    nav .wrap { height: auto; flex-direction: column; align-items: flex-start; padding-top: 10px; padding-bottom: 8px; gap: 6px; }
-    nav ul { width: 100%; overflow-x: auto; white-space: nowrap; gap: 16px; padding-bottom: 8px; scrollbar-width: none; }
-    nav ul::-webkit-scrollbar { display: none; }
-    .hero { grid-template-columns: 1fr; padding-top: 40px; gap: 32px; }
-    .profile-card { order: -1; }
+  @media (max-width: 720px) {
+    .intro { grid-template-columns: 1fr; gap: 28px; padding-top: 44px; }
+    .portrait, .portrait-fb { max-width: 160px; }
     h1 { font-size: 38px; }
-    .featured, .quotes, .mentees { grid-template-columns: 1fr; }
-    .teach-grid, .edu-grid, .two { grid-template-columns: 1fr; }
-    .contact { grid-template-columns: 1fr; padding: 28px; }
-    .contact .actions { justify-content: flex-start; }
-    .pub { grid-template-columns: 1fr; gap: 6px; }
+    .pub { grid-template-columns: 1fr; gap: 4px; }
+    .pub .year { order: -1; }
     .cites { text-align: left; }
-    .cites b { display: inline; font-size: 15px; }
+    .cites b { display: inline; font-size: 14px; }
   }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
 
 <nav>
   <div class="wrap">
+    <span class="nav-name">Md Al Amin</span>
     <ul id="menu">
-      <li><a href="#home">Home</a></li>
-      <li><a href="#research">Research &amp; Experience</a></li>
+      <li><a href="#about">About</a></li>
       <li><a href="#publications">Publications</a></li>
+      <li><a href="#research">Research</a></li>
       <li><a href="#education">Education</a></li>
-      <li><a href="#teaching">Teaching</a></li>
-      <li><a href="#projects">Projects</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </div>
@@ -714,530 +156,145 @@
 
 <main class="wrap">
 
-  <!-- ================= HERO ================= -->
-  <header class="hero" id="home">
+  <!-- ===== INTRO ===== -->
+  <header class="intro" id="about">
     <div>
-      <span class="eyebrow">Open to PhD opportunities</span>
+      <p class="status">Open to PhD opportunities</p>
       <h1>Md Al Amin</h1>
-      <p class="tagline">Computer vision researcher working on fine-grained visual classification, explainable AI and biometric security.</p>
+      <p class="role">Computer vision researcher. Fine-grained visual classification, explainable AI and biometric security.</p>
       <p class="bio">
         I hold an M.Sc. in Computer Engineering from Chosun University, South Korea, where I worked
-        as a Research Assistant in the Computer Vision Lab on a fully
-        funded scholarship. My work focuses on localized and receptive field-wise feature learning
-        for fine-grained image recognition and lightweight networks for spoof fingerprint detection.
-        Before that, I worked on bioinformatics and machine learning for healthcare. I am now looking
-        to pursue a PhD in explainable AI and cybersecurity.
+        as a Research Assistant in the Computer Vision Lab on a fully funded scholarship. My work
+        focuses on localized and receptive field-wise feature learning for fine-grained image
+        recognition, and on lightweight networks for spoof fingerprint detection. Earlier I worked on
+        bioinformatics and machine learning for healthcare. I am now looking to pursue a PhD in
+        explainable AI and cybersecurity.
       </p>
-      <div class="actions">
-        <a class="btn solid" href="mailto:ahmedalamin2357@gmail.com">
-          <svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.2-8 5-8-5V6l8 5 8-5v2.2z"/></svg>Email me</a>
-        <a class="btn" href="https://scholar.google.com/citations?user=AnmXXgoAAAAJ&hl=en" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zm-6.8 9.4V16c0 2.2 3 4 6.8 4s6.8-1.8 6.8-4v-3.6L12 16l-6.8-3.6z"/></svg>Google Scholar</a>
-        <a class="btn" href="https://orcid.org/0000-0001-6919-0031" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#a6ce39"/><text x="12" y="16.2" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="10.5" fill="#fff">iD</text></svg>ORCID</a>
-        <a class="btn" href="https://www.linkedin.com/in/md-al-amin-7359371b3/" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
-        <a class="btn" href="https://github.com/alamin852369" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>GitHub</a>
-        <a class="btn" href="cv.pdf" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 7V3.5L18.5 9H13zM8 13h8v2H8v-2zm0 4h8v2H8v-2z"/></svg>CV</a>
+      <p class="metrics"><b>419</b> citations &nbsp;·&nbsp; <b>8</b> h-index &nbsp;·&nbsp; <b>8</b> i10-index &nbsp;<span style="opacity:.8">(Google Scholar, Oct 2026)</span></p>
+      <div class="links">
+        <a href="mailto:ahmedalamin2357@gmail.com"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.2-8 5-8-5V6l8 5 8-5v2.2z"/></svg>Email</a>
+        <a href="https://scholar.google.com/citations?user=AnmXXgoAAAAJ&hl=en" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zm-6.8 9.4V16c0 2.2 3 4 6.8 4s6.8-1.8 6.8-4v-3.6L12 16l-6.8-3.6z"/></svg>Google Scholar</a>
+        <a href="https://orcid.org/0000-0001-6919-0031" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#a6ce39"/><text x="12" y="16.2" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="10.5" fill="#fff">iD</text></svg>ORCID</a>
+        <a href="https://www.linkedin.com/in/md-al-amin-7359371b3/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
+        <a href="https://github.com/alamin852369" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>GitHub</a>
+        <a href="cv.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 7V3.5L18.5 9H13zM8 13h8v2H8v-2zm0 4h8v2H8v-2z"/></svg>CV</a>
       </div>
     </div>
-
-    <aside class="profile-card">
-      <!-- Photo comes from the GitHub profile picture of alamin852369 -->
-      <img class="avatar" src="https://github.com/alamin852369.png?size=460" alt="Md Al Amin" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-      <div class="avatar-fb">MA</div>
-      <p class="aff">Chosun University, South Korea</p>
-      <div class="metrics">
-        <div class="metric"><b>419</b><span>Citations</span></div>
-        <div class="metric"><b>8</b><span>h-index</span></div>
-        <div class="metric"><b>8</b><span>i10-index</span></div>
-      </div>
-      <p class="metrics-note">Google Scholar, October 2026</p>
+    <aside>
+      <img class="portrait" src="https://github.com/alamin852369.png?size=460" alt="Md Al Amin" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+      <div class="portrait-fb">MA</div>
+      <p class="affil">Chosun University, South Korea</p>
     </aside>
   </header>
 
-  <!-- ================= LATEST PAPERS (home page only) ================= -->
-  <section id="latest">
-    <div class="sec-head">
-      <div>
-        <h2>Latest Papers</h2>
-        <p class="sec-sub">My four most recent papers. Click a card to read it.</p>
-      </div>
-    </div>
-    <div class="featured">
-      <a class="feat" href="https://arxiv.org/html/2610.11117v1" target="_blank" rel="noopener">
-        <span class="kind">Network design</span>
-        <h3>MCL: Meta Convolution Layer</h3>
-        <p>A meta convolution layer built around a meta-block, proposed as a new building block for convolutional neural networks.</p>
-        <span class="venue">arXiv preprint, 2026</span>
-        <span class="read">Read paper &rarr;</span>
-      </a>
-      <a class="feat" href="https://doi.org/10.1109/ACCESS.2026.3681899" target="_blank" rel="noopener">
-        <span class="kind">Survey</span>
-        <h3>Fine-Grained Visual Classification: A Survey of Methods, Architectures, and Emerging Trends</h3>
-        <p>A survey of methods, architectures and emerging trends in fine-grained visual classification.</p>
-        <span class="venue">IEEE Access, 2026</span>
-        <span class="read">Read paper &rarr;</span>
-      </a>
-      <a class="feat" href="https://doi.org/10.1109/ACCESS.2025.3635173" target="_blank" rel="noopener">
-        <span class="kind">Fine-grained recognition</span>
-        <h3>Localized Feature Enhancement via Patch-Wise Learning for Fine-Grained Image Classification</h3>
-        <p>Patch-wise learning to enhance localized features for fine-grained image classification.</p>
-        <span class="venue">IEEE Access, 2025</span>
-        <span class="read">Read paper &rarr;</span>
-      </a>
-      <a class="feat" href="https://doi.org/10.3390/electronics14091823" target="_blank" rel="noopener">
-        <span class="kind">Biometric security</span>
-        <h3>Lightweight Network for Spoof Fingerprint Detection by Attention-Aggregated Receptive Field-Wise Feature</h3>
-        <p>A lightweight network with only 0.14M parameters for spoof fingerprint detection, evaluated on LivDet-2015 and LivDet-2017.</p>
-        <span class="venue">Electronics, 2025</span>
-        <span class="read">Read paper &rarr;</span>
-      </a>
-    </div>
-  </section>
-
-  <!-- ================= RESEARCH ================= -->
-  <section id="research">
-    <div class="sec-head">
-      <div>
-        <h2>Research Interests</h2>
-        <p class="sec-sub">The areas I work in and want to keep exploring.</p>
-      </div>
-    </div>
-    <div class="interests-grid">
-      <div class="interest">
-        <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 5C7 5 3 9 1.5 12 3 15 7 19 12 19s9-4 10.5-7C21 9 17 5 12 5zm0 11.5A4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 0 1 0 9zm0-7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></svg></span>
-        <h3>Computer Vision</h3>
-        <p>Teaching machines to understand images, the core of most of my research.</p>
-      </div>
-      <div class="interest">
-        <span class="ico"><svg viewBox="0 0 24 24"><path d="M3 3h8v8H3V3zm2 2v4h4V5H5zm8-2h8v8h-8V3zm2 2v4h4V5h-4zM3 13h8v8H3v-8zm2 2v4h4v-4H5zm11-2h2v3h3v2h-3v3h-2v-3h-3v-2h3v-3z"/></svg></span>
-        <h3>Fine-Grained Visual Classification</h3>
-        <p>Telling apart very similar categories, such as bird species or car models, using localized and patch-wise features.</p>
-      </div>
-      <div class="interest">
-        <span class="ico"><svg viewBox="0 0 24 24"><path d="M9 21h6v-1H9v1zm3-19a7 7 0 0 0-4 12.7V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.3A7 7 0 0 0 12 2zm2.8 11.1-.8.6V16h-4v-2.3l-.8-.6A5 5 0 1 1 14.8 13.1z"/></svg></span>
-        <h3>Explainable AI</h3>
-        <p>Making deep learning models transparent, so we can see why a model makes a decision. A main focus for my PhD.</p>
-      </div>
-      <div class="interest">
-        <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.6-4.6 1.4 1.4-6 6z"/></svg></span>
-        <h3>Biometric Security</h3>
-        <p>Protecting fingerprint systems from fake inputs with lightweight spoof detection networks.</p>
-      </div>
-      <div class="interest">
-        <span class="ico"><svg viewBox="0 0 24 24"><path d="M4 6a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm0 12a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm6-6a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm6-6a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm0 12a2 2 0 1 1 4 0 2 2 0 0 1-4 0zM7.6 7.2l2.8 3.4-1.2 1-2.8-3.4 1.2-1zm0 9.6-1.2-1 2.8-3.4 1.2 1-2.8 3.4zm8.8-9.6 1.2 1-2.8 3.4-1.2-1 2.8-3.4zm0 9.6-2.8-3.4 1.2-1 2.8 3.4-1.2 1z"/></svg></span>
-        <h3>Deep Learning</h3>
-        <p>Designing efficient neural network building blocks, such as the Meta Convolution Layer (MCL).</p>
-      </div>
-      <div class="interest">
-        <span class="ico"><svg viewBox="0 0 24 24"><path d="M21 19V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2zM8.5 13.5l2.5 3 3.5-4.5 4.5 6H5l3.5-4.5zM8 9.5A1.5 1.5 0 1 1 8 6.5a1.5 1.5 0 0 1 0 3z"/></svg></span>
-        <h3>Image Processing</h3>
-        <p>Preparing and enhancing image data so models can learn the right visual details.</p>
-      </div>
-      <div class="interest">
-        <span class="ico"><svg viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM7 9h10v2H7V9zm6 5H7v-2h6v2zm4-6H7V6h10v2z"/></svg></span>
-        <h3>Natural Language Processing</h3>
-        <p>Text classification and sentiment analysis, including spam detection and news analysis.</p>
-      </div>
-      <div class="interest">
-        <span class="ico"><svg viewBox="0 0 24 24"><path d="M9 2h6v2h-1v5.4l5.6 9.3A2 2 0 0 1 17.9 22H6.1a2 2 0 0 1-1.7-3.3L10 9.4V4H9V2zm3 9.1-2.6 4.4h5.2L12 11.1z"/></svg></span>
-        <h3>Bioinformatics</h3>
-        <p>Using statistical and machine learning methods to find disease biomarkers from gene data.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= EXPERIENCE ================= -->
-  <section id="experience">
-    <div class="sec-head">
-      <div><h2>Experience</h2></div>
-    </div>
-    <div class="timeline">
-      <div class="tl-item">
-        <div class="tl-when">Mar 2024 to Feb 2026</div>
-        <p class="tl-role">Research Assistant, Computer Vision Lab</p>
-        <p class="tl-org">Chosun University, South Korea </p>
-        <ul>
-          <li>Research on localized receptive field-wise image feature learning (M.Sc. thesis).</li>
-          <li>First-authored work on fine-grained image classification and spoof fingerprint detection in IEEE Access and Electronics.</li>
-          <li>Co-developed the Meta Convolution Layer (MCL), available as an arXiv preprint.</li>
-        </ul>
-      </div>
-      <div class="tl-item">
-        <div class="tl-when">2021 to 2023</div>
-        <p class="tl-role">Undergraduate and Collaborative Research</p>
-        <p class="tl-org">Prime University, Bangladesh and collaborators</p>
-        <ul>
-          <li>Statistical and network-based bioinformatics studies on type 2 diabetes, COVID-19 and related diseases.</li>
-          <li>Machine learning for healthcare, including diabetes prediction and IoMT-based remote monitoring.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= TEACHING EXPERIENCE =================
-       Add students in the STUDENTS list in the script at the bottom of this file. -->
-  <section id="teaching">
-    <div class="sec-head">
-      <div>
-        <h2>Teaching Experience</h2>
-        <p class="sec-sub">Alongside my own research, I have taught and guided junior students in research. Here are some of them, in their own words.</p>
-      </div>
-    </div>
-    <div class="mentor-stats hidden" id="mentor-stats"></div>
-    <div class="mentees" id="mentee-list"></div>
-  </section>
-
-  <!-- ================= PUBLICATIONS ================= -->
+  <!-- ===== PUBLICATIONS ===== -->
   <section id="publications">
-    <div class="sec-head">
-      <div>
-        <h2>Publications</h2>
-        <p class="sec-sub">Citation counts from <a href="https://scholar.google.com/citations?user=AnmXXgoAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>, October 2026. Click any title to read the paper.</p>
+    <h2>Publications</h2>
+    <p class="sec-note">Citation counts from <a href="https://scholar.google.com/citations?user=AnmXXgoAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>, October 2026. Click a title to read the paper.</p>
+    <div class="pub-head">
+      <div class="tabs" id="tabs">
+        <button class="tab active" data-f="all">All</button>
+        <button class="tab" data-f="journal">Journals</button>
+        <button class="tab" data-f="conference">Conferences</button>
+        <button class="tab" data-f="book">Book Chapters</button>
       </div>
-      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-        <div class="tabs" id="tabs">
-          <button class="tab active" data-f="all">All</button>
-          <button class="tab" data-f="journal">Journals</button>
-          <button class="tab" data-f="conference">Conferences</button>
-          <button class="tab" data-f="book">Book Chapters</button>
-        </div>
-        <button class="sort" id="sort">Sort: Newest</button>
-      </div>
+      <button class="sort" id="sort">Sort: Newest</button>
     </div>
     <ul class="pubs" id="pub-list"></ul>
   </section>
 
-  <!-- ================= EDUCATION ================= -->
+  <!-- ===== RESEARCH ===== -->
+  <section id="research">
+    <h2>Research</h2>
+    <p class="research-text">
+      My research sits in computer vision and deep learning. The main thread is fine-grained visual
+      classification, learning localized and receptive field-wise features that separate very similar
+      categories, and lightweight networks for spoof fingerprint detection. Alongside this I work on
+      explainable AI, which will be the focus of my PhD, and I have a background in bioinformatics and
+      machine learning for healthcare. I am now interested in bringing explainability and security
+      together.
+    </p>
+    <div class="keywords">
+      <span class="kw">Computer Vision</span>
+      <span class="kw">Fine-Grained Visual Classification</span>
+      <span class="kw">Explainable AI</span>
+      <span class="kw">Biometric Security</span>
+      <span class="kw">Deep Learning</span>
+      <span class="kw">Bioinformatics</span>
+    </div>
+  </section>
+
+  <!-- ===== EXPERIENCE ===== -->
+  <section id="experience">
+    <h2>Experience</h2>
+    <div class="entry">
+      <p class="when">Mar 2024 – Feb 2026</p>
+      <p class="what">Research Assistant, Computer Vision Lab</p>
+      <p class="where">Chosun University, South Korea</p>
+      <ul>
+        <li>Research on localized receptive field-wise image feature learning (M.Sc. thesis).</li>
+        <li>First-authored work on fine-grained image classification and spoof fingerprint detection in IEEE Access and Electronics.</li>
+        <li>Co-developed the Meta Convolution Layer (MCL), available as an arXiv preprint.</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <p class="when">2021 – 2023</p>
+      <p class="what">Undergraduate and Collaborative Research</p>
+      <p class="where">Prime University, Bangladesh and collaborators</p>
+      <ul>
+        <li>Statistical and network-based bioinformatics studies on type 2 diabetes, COVID-19 and related diseases.</li>
+        <li>Machine learning for healthcare, including diabetes prediction and IoMT-based remote monitoring.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== EDUCATION ===== -->
   <section id="education">
-    <div class="sec-head"><div><h2>Education</h2></div></div>
-    <div class="edu-grid">
-      <div class="edu">
-        <div class="when">Mar 2024 to Feb 2026</div>
-        <h3>M.Sc. in Computer Engineering</h3>
-        <p class="school">Chosun University, South Korea</p>
-        <p><b>Thesis:</b> Localized Receptive Field-wise Image Feature Learning</p>
-        <p><b>CGPA:</b> 4.06 / 4.50 &middot; Fully funded scholarship</p>
-      </div>
-      <div class="edu">
-        <div class="when">Feb 2018 to Dec 2022</div>
-        <h3>B.Sc. in Computer Science and Engineering</h3>
-        <p class="school">Prime University, Bangladesh</p>
-        <p><b>Thesis:</b> Using Statistical Bioinformatics to Reveal the Biological Mechanisms Linking Smoking and Type 2 Diabetes through Transcriptomic and GWAS Analysis</p>
-        <p><b>CGPA:</b> 3.81 / 4.00</p>
-      </div>
+    <h2>Education</h2>
+    <div class="entry">
+      <p class="when">Mar 2024 – Feb 2026</p>
+      <p class="what">M.Sc. in Computer Engineering</p>
+      <p class="where">Chosun University, South Korea</p>
+      <p class="detail"><b>Thesis:</b> Localized Receptive Field-wise Image Feature Learning</p>
+      <p class="detail">CGPA 4.06 / 4.50 · Fully funded scholarship</p>
+    </div>
+    <div class="entry">
+      <p class="when">Feb 2018 – Dec 2022</p>
+      <p class="what">B.Sc. in Computer Science and Engineering</p>
+      <p class="where">Prime University, Bangladesh</p>
+      <p class="detail"><b>Thesis:</b> Using Statistical Bioinformatics to Reveal the Biological Mechanisms Linking Smoking and Type 2 Diabetes through Transcriptomic and GWAS Analysis</p>
+      <p class="detail">CGPA 3.81 / 4.00</p>
     </div>
   </section>
 
-  <!-- ================= PROJECTS & AWARDS ================= -->
-  <section id="more">
-    <div class="sec-head">
-      <div>
-        <h2>Projects</h2>
-        <p class="sec-sub">Research and personal projects. Click a card to open the code on GitHub.</p>
-      </div>
-      <a class="btn" href="https://github.com/alamin852369?tab=repositories" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>All repositories</a>
-    </div>
-    <div class="proj-grid">
-        <div class="proj">
-          <span class="k">Computer Vision</span><h4>Fine-Grained Image Classification</h4><p>Fine-grained image classification with CNNs in PyTorch.</p>
-          <span class="gh muted">Research project</span>
-        </div>
-        <div class="proj">
-          <span class="k">Computer Vision</span><h4>Fake Fingerprint Detection</h4><p>Spoof fingerprint detection with CNNs in PyTorch.</p>
-          <span class="gh muted">Research project</span>
-        </div>
-        <a class="proj" href="https://github.com/alamin852369/Self_Driving_Car_with_Tensorflow" target="_blank" rel="noopener">
-          <span class="k">Computer Vision</span><h4>Self-Driving Car (TensorFlow)</h4><p>Steering angle prediction for a self-driving car, built with TensorFlow.</p>
-          <span class="gh"><svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>View on GitHub &rarr;</span>
-        </a>
-        <a class="proj" href="https://github.com/alamin852369/Self_Driving_Car_with_Keras" target="_blank" rel="noopener">
-          <span class="k">Computer Vision</span><h4>Self-Driving Car (Keras)</h4><p>Steering angle prediction for a self-driving car, built with Keras.</p>
-          <span class="gh"><svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>View on GitHub &rarr;</span>
-        </a>
-        <a class="proj" href="https://github.com/alamin852369/Cat-vs-Dogs" target="_blank" rel="noopener">
-          <span class="k">Computer Vision</span><h4>Cats vs Dogs</h4><p>Image classification of cats and dogs with deep learning.</p>
-          <span class="gh"><svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>View on GitHub &rarr;</span>
-        </a>
-        <a class="proj" href="https://github.com/alamin852369/CNN_0n_MNIST" target="_blank" rel="noopener">
-          <span class="k">Computer Vision</span><h4>CNN on MNIST</h4><p>Handwritten digit classification with a convolutional neural network.</p>
-          <span class="gh"><svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>View on GitHub &rarr;</span>
-        </a>
-        <a class="proj" href="https://github.com/alamin852369/Generative-Adversarial-Networks" target="_blank" rel="noopener">
-          <span class="k">Generative Models</span><h4>Generative Adversarial Networks</h4><p>Generating digit images with GANs.</p>
-          <span class="gh"><svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>View on GitHub &rarr;</span>
-        </a>
-        <a class="proj" href="https://github.com/alamin852369/Project_20_Newsgroups" target="_blank" rel="noopener">
-          <span class="k">NLP</span><h4>20 Newsgroups Classification</h4><p>Text classification on the 20 Newsgroups dataset.</p>
-          <span class="gh"><svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>View on GitHub &rarr;</span>
-        </a>
-        <a class="proj" href="https://github.com/alamin852369/Spam_Email_Detection_on_Trec_07_Dataset" target="_blank" rel="noopener">
-          <span class="k">NLP</span><h4>Spam Email Detection</h4><p>Spam email detection on the TREC 2007 dataset.</p>
-          <span class="gh"><svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>View on GitHub &rarr;</span>
-        </a>
-        <a class="proj" href="https://github.com/alamin852369/Quora-question-Pair-Similarity-Problem" target="_blank" rel="noopener">
-          <span class="k">NLP</span><h4>Quora Question Pair Similarity</h4><p>Finding whether two Quora questions ask the same thing.</p>
-          <span class="gh"><svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>View on GitHub &rarr;</span>
-        </a>
-        <a class="proj" href="https://github.com/alamin852369/ML-for-Type-2-Diabetes" target="_blank" rel="noopener">
-          <span class="k">AI for Healthcare</span><h4>ML for Type-2 Diabetes</h4><p>Preprocessing RNA-Seq raw data and applying machine learning to detect Type-2 Diabetes.</p>
-          <span class="gh"><svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>View on GitHub &rarr;</span>
-        </a>
-        <a class="proj" href="https://github.com/alamin852369/Personalized-Cancer-Diagnosis" target="_blank" rel="noopener">
-          <span class="k">AI for Healthcare</span><h4>Personalized Cancer Diagnosis</h4><p>Machine learning for personalized cancer diagnosis.</p>
-          <span class="gh"><svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>View on GitHub &rarr;</span>
-        </a>
-        <a class="proj" href="https://github.com/alamin852369/aiddev-agentic-pr-predictor" target="_blank" rel="noopener">
-          <span class="k">Software Engineering + AI</span><h4>AIDev Agentic PR Predictor</h4><p>Early-signal prediction of pull request merge vs close on the AIDev dataset.</p>
-          <span class="gh"><svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>View on GitHub &rarr;</span>
-        </a>
-        <a class="proj" href="https://github.com/alamin852369/pr_merge_predictor" target="_blank" rel="noopener">
-          <span class="k">Software Engineering + AI</span><h4>PR Merge Predictor</h4><p>Predicting whether a pull request will be merged.</p>
-          <span class="gh"><svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>View on GitHub &rarr;</span>
-        </a>
-        <a class="proj" href="https://github.com/alamin852369/-Amazon-fashion-discovery-engine" target="_blank" rel="noopener">
-          <span class="k">Recommender Systems</span><h4>Amazon Fashion Discovery Engine</h4><p>Recommending similar fashion products.</p>
-          <span class="gh"><svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>View on GitHub &rarr;</span>
-        </a>
-        <a class="proj" href="https://github.com/alamin852369/Facebook-Friend-Recommendation-using-Graph-Mining" target="_blank" rel="noopener">
-          <span class="k">Recommender Systems</span><h4>Facebook Friend Recommendation</h4><p>Friend recommendation using graph mining.</p>
-          <span class="gh"><svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>View on GitHub &rarr;</span>
-        </a>
-        <a class="proj" href="https://github.com/alamin852369/Human-Activity-Recognition" target="_blank" rel="noopener">
-          <span class="k">Machine Learning</span><h4>Human Activity Recognition</h4><p>Recognizing human activities with machine learning.</p>
-          <span class="gh"><svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>View on GitHub &rarr;</span>
-        </a>
-        <a class="proj" href="https://github.com/alamin852369/Time-Series-Forecasting-Production-" target="_blank" rel="noopener">
-          <span class="k">Machine Learning</span><h4>Time Series Forecasting</h4><p>Time series forecasting of production data.</p>
-          <span class="gh"><svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>View on GitHub &rarr;</span>
-        </a>
-        <a class="proj" href="https://github.com/alamin852369/Machine-Learning" target="_blank" rel="noopener">
-          <span class="k">Machine Learning</span><h4>Machine Learning Notebooks</h4><p>A collection of machine learning notebooks.</p>
-          <span class="gh"><svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>View on GitHub &rarr;</span>
-        </a>
-    </div>
-    <div class="awards-box">
-        <h3 class="h3small">Awards and Certifications</h3>
-        <p class="sec-sub" style="margin:-4px 0 18px">Click a certificate to see it full size.</p>
-        <!-- EDIT HERE: put each certificate image in a "certificates" folder in the repo,
-             using the file names below. A card shows a placeholder until its image is uploaded. -->
-        <div class="awards-grid">
-          <figure class="award" data-img="certificates/scholarship.jpg">
-            <button class="award-thumb" type="button" aria-label="View certificate for Fully funded scholarship for M.Sc. in Computer Engineering, Chosun University">
-              <img src="certificates/scholarship.jpg" alt="Certificate: Fully funded scholarship for M.Sc. in Computer Engineering, Chosun University" loading="lazy" onerror="this.closest('.award').classList.add('noimg')">
-              <span class="ph"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 7V3.5L18.5 9H13zM8 13h8v2H8v-2zm0 4h5v2H8v-2z"/></svg>Certificate</span>
-            </button>
-            <figcaption><span class="k">2023</span>Fully funded scholarship for M.Sc. in Computer Engineering, Chosun University</figcaption>
-          </figure>
-          <figure class="award" data-img="certificates/programming-contest.jpg">
-            <button class="award-thumb" type="button" aria-label="View certificate for Runner-up, Programming Contest, Dept. of CSE, Prime University">
-              <img src="certificates/programming-contest.jpg" alt="Certificate: Runner-up, Programming Contest, Dept. of CSE, Prime University" loading="lazy" onerror="this.closest('.award').classList.add('noimg')">
-              <span class="ph"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 7V3.5L18.5 9H13zM8 13h8v2H8v-2zm0 4h5v2H8v-2z"/></svg>Certificate</span>
-            </button>
-            <figcaption><span class="k">2020</span>Runner-up, Programming Contest, Dept. of CSE, Prime University</figcaption>
-          </figure>
-          <figure class="award" data-img="certificates/hackerrank-python.jpg">
-            <button class="award-thumb" type="button" aria-label="View certificate for Python Basic and Intermediate, HackerRank">
-              <img src="certificates/hackerrank-python.jpg" alt="Certificate: Python Basic and Intermediate, HackerRank" loading="lazy" onerror="this.closest('.award').classList.add('noimg')">
-              <span class="ph"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 7V3.5L18.5 9H13zM8 13h8v2H8v-2zm0 4h5v2H8v-2z"/></svg>Certificate</span>
-            </button>
-            <figcaption><span class="k">Certification</span>Python Basic and Intermediate, HackerRank</figcaption>
-          </figure>
-          <figure class="award" data-img="certificates/who-covid19.jpg">
-            <button class="award-thumb" type="button" aria-label="View certificate for COVID-19 Operational Planning Guidelines and Partners Platform, WHO">
-              <img src="certificates/who-covid19.jpg" alt="Certificate: COVID-19 Operational Planning Guidelines and Partners Platform, WHO" loading="lazy" onerror="this.closest('.award').classList.add('noimg')">
-              <span class="ph"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 7V3.5L18.5 9H13zM8 13h8v2H8v-2zm0 4h5v2H8v-2z"/></svg>Certificate</span>
-            </button>
-            <figcaption><span class="k">Certification</span>COVID-19 Operational Planning Guidelines and Partners Platform, WHO</figcaption>
-          </figure>
-          <figure class="award" data-img="certificates/bdsig.jpg">
-            <button class="award-thumb" type="button" aria-label="View certificate for 4th bdSIG, Bangladesh School of Internet Governance">
-              <img src="certificates/bdsig.jpg" alt="Certificate: 4th bdSIG, Bangladesh School of Internet Governance" loading="lazy" onerror="this.closest('.award').classList.add('noimg')">
-              <span class="ph"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 7V3.5L18.5 9H13zM8 13h8v2H8v-2zm0 4h5v2H8v-2z"/></svg>Certificate</span>
-            </button>
-            <figcaption><span class="k">Fellowship</span>4th bdSIG, Bangladesh School of Internet Governance</figcaption>
-          </figure>
-        </div>
+  <!-- ===== CONTACT ===== -->
+  <section id="contact">
+    <h2>Contact</h2>
+    <p class="contact-body">I am open to PhD positions, research collaborations and conversations about computer vision and explainable AI. The best way to reach me is by email.</p>
+    <div class="contact-links">
+      <a href="mailto:ahmedalamin2357@gmail.com">ahmedalamin2357@gmail.com</a>
+      <a href="mailto:ahmedalamin@chosun.ac.kr">ahmedalamin@chosun.ac.kr</a>
+      <a href="https://scholar.google.com/citations?user=AnmXXgoAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>
+      <a href="https://www.linkedin.com/in/md-al-amin-7359371b3/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/alamin852369" target="_blank" rel="noopener">GitHub</a>
+      <a href="cv.pdf" target="_blank" rel="noopener">Download CV</a>
     </div>
   </section>
 
-  <!-- ================= EXPLORE (home page only) ================= -->
-  <section id="explore">
-    <div class="sec-head">
-      <div>
-        <h2>Explore</h2>
-        <p class="sec-sub">Pick a page to learn more about my work.</p>
-      </div>
-    </div>
-    <div class="tiles">
-      <a class="tile t-research" href="#research">
-        <span class="ico"><svg viewBox="0 0 24 24"><path d="M9.5 3a6.5 6.5 0 0 1 5.2 10.4l5.4 5.4-1.4 1.4-5.4-5.4A6.5 6.5 0 1 1 9.5 3zm0 2a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z"/></svg></span>
-        <b>Research &amp; Experience</b><span>My research interests and my role at Chosun University</span><em>Open &rarr;</em>
-      </a>
-      <a class="tile t-publications" href="#publications">
-        <span class="ico"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm8 1.5V8h4.5L14 3.5zM8 12v2h8v-2H8zm0 4v2h8v-2H8z"/></svg></span>
-        <b>Publications</b><span>19 publications, 419 citations</span><em>Open &rarr;</em>
-      </a>
-      <a class="tile t-education" href="#education">
-        <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zm-6.8 9.4V16c0 2.2 3 4 6.8 4s6.8-1.8 6.8-4v-3.6L12 16l-6.8-3.6z"/></svg></span>
-        <b>Education</b><span>M.Sc. Chosun University, B.Sc. Prime University</span><em>Open &rarr;</em>
-      </a>
-      <a class="tile t-teaching" href="#teaching">
-        <span class="ico"><svg viewBox="0 0 24 24"><path d="M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 2c-2.7 0-8 1.3-8 4v2h16v-2c0-2.7-5.3-4-8-4zm8 0c-.3 0-.7 0-1.1.1 1.3.9 2.1 2.1 2.1 3.9v2h7v-2c0-2.7-5.3-4-8-4z"/></svg></span>
-        <b>Teaching</b><span>Students I have taught and guided</span><em>Open &rarr;</em>
-      </a>
-      <a class="tile t-projects" href="#projects">
-        <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7L12 2z"/></svg></span>
-        <b>Projects &amp; Awards</b><span>Projects, scholarships and certifications</span><em>Open &rarr;</em>
-      </a>
-    </div>
-  </section>
-
-  <!-- Previous / Next buttons shown at the bottom of inner pages -->
-  <div class="pager page-hidden" id="pager"></div>
-
-  <!-- ================= CONTACT ================= -->
-  <section id="contact" style="border-top:none;padding-top:20px">
-    <div class="contact">
-      <div>
-        <h2>Let's work together</h2>
-        <p>I am open to PhD positions, research collaborations and conversations about computer vision and explainable AI.</p>
-      </div>
-      <div class="actions">
-        <a class="btn" href="mailto:ahmedalamin2357@gmail.com">ahmedalamin2357@gmail.com</a>
-        <a class="btn" href="mailto:ahmedalamin@chosun.ac.kr">ahmedalamin@chosun.ac.kr</a>
-        <a class="btn" href="https://scholar.google.com/citations?user=AnmXXgoAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>
-        <a class="btn" href="https://www.linkedin.com/in/md-al-amin-7359371b3/" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn" href="https://github.com/alamin852369" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn" href="cv.pdf" target="_blank" rel="noopener">Download CV</a>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>&copy; <span id="yr">2026</span> Md Al Amin</span>
+    <span>© <span id="yr">2026</span> Md Al Amin</span>
     <span>alaminresearch.com</span>
   </div>
 </footer>
 
 <script>
-/* =====================================================================
-   EDIT HERE: Teaching Experience
-   One block per student. Replace every SAMPLE value with real details,
-   and only publish a comment the student actually wrote and agreed to share.
-
-   name        Full name
-   university  Where they studied when you guided them
-   position    What they do now (e.g. "PhD student, KAIST")
-   email       Their email (leave "" to hide)
-   linkedin    Full LinkedIn URL (leave "" to hide)
-   photo       Image file uploaded to the repo, e.g. "students/rahim.jpg"
-               (leave "" to show their initials instead)
-   taught      What you taught or guided them in
-   period      When
-   comment     Their own words about you
-   ===================================================================== */
-/* SHOW_TEACHING: set to true to show the Teaching page again (menu, Explore card and page). */
-const SHOW_TEACHING = false;
-
-const STUDENTS = [
-  {
-    name: "Student Name 1",
-    university: "Prime University, Bangladesh",
-    position: "Current position of student 1",
-    email: "student1@example.com",
-    linkedin: "https://www.linkedin.com/in/your-student-1",
-    photo: "students/student1.jpg",
-    taught: "Research paper writing, PyTorch basics",
-    period: "2024 to 2025",
-    comment: "SAMPLE: replace with student 1's own comment about working with you."
-  },
-  {
-    name: "Student Name 2",
-    university: "Chosun University, South Korea",
-    position: "Current position of student 2",
-    email: "student2@example.com",
-    linkedin: "https://www.linkedin.com/in/your-student-2",
-    photo: "students/student2.jpg",
-    taught: "Deep learning for image classification",
-    period: "2025",
-    comment: "SAMPLE: replace with student 2's own comment about working with you."
-  },
-  {
-    name: "Student Name 3",
-    university: "Prime University, Bangladesh",
-    position: "Current position of student 3",
-    email: "student3@example.com",
-    linkedin: "https://www.linkedin.com/in/your-student-3",
-    photo: "students/student3.jpg",
-    taught: "Bioinformatics analysis and machine learning",
-    period: "2022 to 2023",
-    comment: "SAMPLE: replace with student 3's own comment about working with you."
-  },
-  {
-    name: "Student Name 4",
-    university: "Chosun University, South Korea",
-    position: "Current position of student 4",
-    email: "student4@example.com",
-    linkedin: "https://www.linkedin.com/in/your-student-4",
-    photo: "students/student4.jpg",
-    taught: "Literature review and research methodology",
-    period: "2023",
-    comment: "SAMPLE: replace with student 4's own comment about working with you."
-  },
-  {
-    name: "Student Name 5",
-    university: "Prime University, Bangladesh",
-    position: "Current position of student 5",
-    email: "student5@example.com",
-    linkedin: "https://www.linkedin.com/in/your-student-5",
-    photo: "students/student5.jpg",
-    taught: "Fine-grained image recognition experiments",
-    period: "2025",
-    comment: "SAMPLE: replace with student 5's own comment about working with you."
-  },
-  {
-    name: "Student Name 6",
-    university: "Chosun University, South Korea",
-    position: "Current position of student 6",
-    email: "student6@example.com",
-    linkedin: "https://www.linkedin.com/in/your-student-6",
-    photo: "students/student6.jpg",
-    taught: "Python and data analysis for research",
-    period: "2022",
-    comment: "SAMPLE: replace with student 6's own comment about working with you."
-  },
-  {
-    name: "Student Name 7",
-    university: "Prime University, Bangladesh",
-    position: "Current position of student 7",
-    email: "student7@example.com",
-    linkedin: "https://www.linkedin.com/in/your-student-7",
-    photo: "students/student7.jpg",
-    taught: "Explainable AI and model visualization",
-    period: "2024",
-    comment: "SAMPLE: replace with student 7's own comment about working with you."
-  },
-];
-
-/* Optional numbers shown above the cards. Leave as null to hide. */
-const STUDENTS_MENTORED = null;     // e.g. 7 (null hides the box)
-const COAUTHORED_PAPERS = null;     // e.g. 3
-
-/* =====================================================================
-   Publications. cites = Google Scholar citation count (null if not shown).
-   type: "journal" | "conference" | "book"
-   Every paper gets a Google Scholar link automatically.
-   ===================================================================== */
 const PUBS = [
   { y: 2026, type: "journal", title: "MCL: Meta Convolution Layer", authors: "N. Reza, M. Al Amin, H. Y. Jung", venue: "arXiv preprint", link: "https://arxiv.org/html/2610.11117v1", linkLabel: "arXiv", cites: null },
   { y: 2026, type: "journal", title: "Fine-Grained Visual Classification: A Survey of Methods, Architectures, and Emerging Trends", authors: "M. Al Amin, H. Y. Jung", venue: "IEEE Access", q: "Q1", doi: "10.1109/ACCESS.2026.3681899", cites: null },
-  { y: 2025, type: "journal", title: "Localized Feature Enhancement via Patch-Wise Learning for Fine-Grained Image Classification", authors: "M. Al Amin, N. Reza, H. Y. Jung", venue: "IEEE Access, vol. 13, pp. 198054 to 198064", q: "Q1", doi: "10.1109/ACCESS.2025.3635173", cites: null },
+  { y: 2025, type: "journal", title: "Localized Feature Enhancement via Patch-Wise Learning for Fine-Grained Image Classification", authors: "M. Al Amin, N. Reza, H. Y. Jung", venue: "IEEE Access, vol. 13, pp. 198054–198064", q: "Q1", doi: "10.1109/ACCESS.2025.3635173", cites: null },
   { y: 2025, type: "journal", title: "Lightweight Network for Spoof Fingerprint Detection by Attention-Aggregated Receptive Field-Wise Feature", authors: "M. Al Amin, N. Reza, H. Y. Jung", venue: "Electronics, vol. 14, no. 9, p. 1823", q: "Q2", doi: "10.3390/electronics14091823", cites: null },
   { y: 2024, type: "journal", title: "High Throughput Biological Sequence Analysis Using Machine Learning-Based Integrative Pipeline for Extracting Functional Annotation and Visualization", authors: "M. Al Amin et al.", venue: "F1000Research, vol. 13, p. 161", cites: null },
   { y: 2024, type: "journal", title: "Advances of AI in Image-Based Computer-Aided Diagnosis: A Review", authors: "M. N. Yeasmin, M. Al Amin, T. J. Joti, Z. Aung, M. A. Azim", venue: "Array, vol. 23, p. 100357", q: "Q1", cites: 113 },
@@ -1248,53 +305,18 @@ const PUBS = [
   { y: 2022, type: "journal", title: "Bioinformatics Strategies to Identify Shared Molecular Biomarkers That Link Ischemic Stroke and Moyamoya Disease With Glioblastoma", authors: "M. K. Islam et al.", venue: "Pharmaceutics, vol. 14, no. 8, p. 1573", q: "Q1", cites: 7 },
   { y: 2022, type: "journal", title: "Statistical Bioinformatics to Uncover the Underlying Biological Mechanisms That Linked Smoking With Type 2 Diabetes Patients Using Transcriptomic and GWAS Analysis", authors: "A. S. M. Ripon Rouf et al.", venue: "Molecules, vol. 27, no. 14, p. 4390", q: "Q1", cites: 8 },
   { y: 2022, type: "journal", title: "A Secure Framework Toward IoMT-Assisted Data Collection, Modeling, and Classification for Intelligent Dermatology Healthcare Services", authors: "M. K. Islam et al.", venue: "Contrast Media & Molecular Imaging, vol. 2022, p. 6805460", cites: 22 },
-  { y: 2021, type: "conference", title: "A Comparative Analysis of Early Stage Diabetes Prediction Using Machine Learning and Deep Learning Approach", authors: "M. A. R. Refat, M. Al Amin, C. Kaushal, M. N. Yeasmin, M. K. Islam", venue: "6th International Conference on Signal Processing, Computing and Control (ISPCC), IEEE", cites: 121 },
-  { y: 2021, type: "conference", title: "Spam Detection with Comparative Analysis and Spamming Words Extractions", authors: "M. K. Islam, M. Al Amin, M. R. Islam, M. N. I. Mahbub, M. I. H. Showrov, C. Kaushal", venue: "9th International Conference on Reliability, Infocom Technologies and Optimization (ICRITO), IEEE", cites: 42 },
-  { y: 2021, type: "conference", title: "Comparative Analysis of Steering Angle Prediction for Automated Object Using Deep Neural Network", authors: "M. K. Islam, M. N. Yeasmin, C. Kaushal, M. Al Amin, M. R. Islam, M. I. H. Showrov", venue: "9th International Conference on Reliability, Infocom Technologies and Optimization (ICRITO), IEEE", cites: 21 },
-  { y: 2021, type: "conference", title: "Comparative Micro Blogging News Analysis on the COVID-19 Pandemic Scenario", authors: "C. Kaushal, M. A. R. Refat, M. Al Amin, M. K. Islam", venue: "International Conference on Data Science and Applications (ICDSA), Springer", cites: 12 },
-  { y: 2021, type: "conference", title: "Sentiment Analysis of Microblogging Dataset on Coronavirus Pandemic", authors: "N. I. Mahbub et al.", venue: "5th International Conference on Electrical Information and Communication Technology (EICT), IEEE", cites: null },
+  { y: 2021, type: "conference", title: "A Comparative Analysis of Early Stage Diabetes Prediction Using Machine Learning and Deep Learning Approach", authors: "M. A. R. Refat, M. Al Amin, C. Kaushal, M. N. Yeasmin, M. K. Islam", venue: "6th Int. Conf. on Signal Processing, Computing and Control (ISPCC), IEEE", cites: 121 },
+  { y: 2021, type: "conference", title: "Spam Detection with Comparative Analysis and Spamming Words Extractions", authors: "M. K. Islam, M. Al Amin, M. R. Islam, M. N. I. Mahbub, M. I. H. Showrov, C. Kaushal", venue: "9th Int. Conf. on Reliability, Infocom Technologies and Optimization (ICRITO), IEEE", cites: 42 },
+  { y: 2021, type: "conference", title: "Comparative Analysis of Steering Angle Prediction for Automated Object Using Deep Neural Network", authors: "M. K. Islam, M. N. Yeasmin, C. Kaushal, M. Al Amin, M. R. Islam, M. I. H. Showrov", venue: "9th Int. Conf. on Reliability, Infocom Technologies and Optimization (ICRITO), IEEE", cites: 21 },
+  { y: 2021, type: "conference", title: "Comparative Micro Blogging News Analysis on the COVID-19 Pandemic Scenario", authors: "C. Kaushal, M. A. R. Refat, M. Al Amin, M. K. Islam", venue: "Int. Conf. on Data Science and Applications (ICDSA), Springer", cites: 12 },
+  { y: 2021, type: "conference", title: "Sentiment Analysis of Microblogging Dataset on Coronavirus Pandemic", authors: "N. I. Mahbub et al.", venue: "5th Int. Conf. on Electrical Information and Communication Technology (EICT), IEEE", cites: null },
   { y: 2023, type: "book", title: "IoT and Deep Learning-Based Smart Healthcare with an Integrated Security System to Detect Various Skin Lesions", authors: "K. Islam et al.", venue: "Artificial Intelligence for Disease Diagnosis and Prognosis in Smart Healthcare, CRC Press", cites: null },
   { y: 2022, type: "book", title: "An IoMT-Based Smart Remote Monitoring System for Healthcare", authors: "C. Kaushal, M. K. Islam, A. Singla, M. Al Amin", venue: "IoT-Enabled Smart Healthcare Systems, Services and Applications, Wiley", cites: 32 },
 ];
 
-/* ---------- rendering (no need to edit below) ---------- */
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const boldMe = a => esc(a).replace(/M\. Al Amin/g, "<b>M. Al Amin</b>");
 
-// Teaching Experience
-const initialsOf = n => n.trim().split(/\s+/).map(w => w[0]).slice(0, 2).join("").toUpperCase();
-const ICON_MAIL = '<svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.2-8 5-8-5V6l8 5 8-5v2.2z"/></svg>';
-const ICON_IN = '<svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>';
-document.getElementById("mentee-list").innerHTML = STUDENTS.map(s => `
-  <article class="mentee">
-    <div class="mentee-head">
-      ${s.photo
-        ? `<img class="mentee-photo" src="${esc(s.photo)}" alt="${esc(s.name)}" onerror="this.outerHTML='<div class=&quot;initials&quot;>${esc(initialsOf(s.name))}</div>'">`
-        : `<div class="initials">${esc(initialsOf(s.name))}</div>`}
-      <div class="mentee-id">
-        <p class="mentee-name">${esc(s.name)}</p>
-        ${s.position ? `<p class="mentee-now">${esc(s.position)}</p>` : ""}
-        ${s.university ? `<p class="mentee-pos">${esc(s.university)}${s.period ? " &middot; " + esc(s.period) : ""}</p>` : ""}
-      </div>
-    </div>
-    ${s.taught ? `<p class="mentee-taught"><b>Guided in:</b> ${esc(s.taught)}</p>` : ""}
-    ${s.comment ? `<blockquote><p>${esc(s.comment)}</p></blockquote>` : ""}
-    ${(s.email || s.linkedin) ? `<div class="mentee-links">
-      ${s.email ? `<a href="mailto:${esc(s.email)}" title="${esc(s.email)}">${ICON_MAIL}<span>Email</span></a>` : ""}
-      ${s.linkedin ? `<a href="${esc(s.linkedin)}" target="_blank" rel="noopener">${ICON_IN}<span>LinkedIn</span></a>` : ""}
-    </div>` : ""}
-  </article>`).join("");
-
-const stats = [];
-if (STUDENTS_MENTORED) stats.push(`<div class="mstat"><b>${STUDENTS_MENTORED}</b><span>Students mentored</span></div>`);
-if (COAUTHORED_PAPERS) stats.push(`<div class="mstat"><b>${COAUTHORED_PAPERS}</b><span>Papers co-authored with students</span></div>`);
-if (stats.length) {
-  const el = document.getElementById("mentor-stats");
-  el.innerHTML = stats.join("");
-  el.classList.remove("hidden");
-}
-
-// Publications
 let filter = "all", sortBy = "year";
 const listEl = document.getElementById("pub-list");
 function renderPubs() {
@@ -1304,17 +326,16 @@ function renderPubs() {
     const scholar = "https://scholar.google.com/scholar?q=" + encodeURIComponent('"' + p.title + '"');
     const main = p.link || (p.doi ? "https://doi.org/" + p.doi : scholar);
     const tags = [
-      p.status ? `<span class="tag warn">${esc(p.status)}</span>` : "",
       p.q ? `<span class="tag">${esc(p.q)}</span>` : "",
-      p.doi ? `<span class="tag link"><a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">DOI</a></span>` : "",
-      p.link ? `<span class="tag link"><a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.linkLabel || "Link")}</a></span>` : "",
-      `<span class="tag link"><a href="${esc(scholar)}" target="_blank" rel="noopener">Google Scholar</a></span>`
+      p.doi ? `<span class="tag"><a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">DOI</a></span>` : "",
+      p.link ? `<span class="tag"><a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.linkLabel || "Link")}</a></span>` : "",
+      `<span class="tag"><a href="${esc(scholar)}" target="_blank" rel="noopener">Scholar</a></span>`
     ].join("");
-    const cites = p.cites ? `<div class="cites"><b>${p.cites}</b><span>citations</span></div>` : `<div class="cites"></div>`;
+    const cites = p.cites ? `<div class="cites"><b>${p.cites}</b>citations</div>` : `<div class="cites"></div>`;
     return `<li class="pub"><div class="year">${p.y}</div><div>
       <p class="title"><a href="${esc(main)}" target="_blank" rel="noopener">${esc(p.title)}</a></p>
       <p class="authors">${boldMe(p.authors)}</p>
-      <p class="venue"><i>${esc(p.venue)}</i>${tags ? `<span class="tags">${tags}</span>` : ""}</p>
+      <p class="venue">${esc(p.venue)}<span class="tags">${tags}</span></p>
     </div>${cites}</li>`;
   }).join("");
 }
@@ -1331,150 +352,24 @@ document.getElementById("sort").addEventListener("click", e => {
 renderPubs();
 document.getElementById("yr").textContent = new Date().getFullYear();
 
-/* ---------- Separate pages: each menu item shows only its own page ---------- */
-const PAGES = {
-  home:         ["home", "latest", "explore", "contact"],
-  research:     ["research", "experience", "explore"],
-  publications: ["publications", "explore"],
-  education:    ["education", "explore"],
-  teaching:     ["teaching", "explore"],
-  projects:     ["more", "explore"],
-  contact:      ["explore", "contact"]
-};
-if (!SHOW_TEACHING) {
-  delete PAGES.teaching;
-  document.getElementById("teaching")?.remove();
-  document.querySelector('#menu a[href="#teaching"]')?.parentElement.remove();
-  document.querySelector('.tile.t-teaching')?.remove();
-  document.querySelector('.tiles')?.classList.add('four');
-}
-const ALL_BLOCKS = [...new Set(Object.values(PAGES).flat())];
-function showPage() {
-  let key = location.hash.slice(1); if (key === "experience") key = "research"; if (!PAGES[key]) key = "home";
-  const visible = PAGES[key];
-  ALL_BLOCKS.forEach(id => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    const on = visible.includes(id);
-    el.classList.toggle("page-hidden", !on);
-    el.classList.remove("page-in");
-    if (on) { void el.offsetWidth; el.classList.add("page-in"); }
-  });
-  document.querySelectorAll("#menu a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + key));
-  document.body.classList.add("still");
-  document.body.classList.toggle("on-contact", key === "contact");
-  // Mark the Explore tile for the page you are on
-  document.querySelectorAll(".tile").forEach(t => {
-    const here = t.getAttribute("href") === "#" + key;
-    t.classList.toggle("current", here);
-    const em = t.querySelector("em");
-    if (em) em.innerHTML = here ? "You are here" : "Open &rarr;";
-  });
-
-  // Previous / Next buttons on inner pages
-  const order = Object.keys(PAGES);
-  const i = order.indexOf(key);
-  const pager = document.getElementById("pager");
-  const label = k => document.querySelector(`#menu a[href="#${k}"]`).textContent;
-  if (key === "home") {
-    pager.classList.add("page-hidden");
-  } else {
-    const prev = order[i - 1], next = order[i + 1];
-    pager.innerHTML =
-      (prev ? `<a class="prev" href="#${prev}">&larr; <span><small>Previous</small>${label(prev)}</span></a>` : "") +
-      (next ? `<a class="next" href="#${next}"><span><small>Next</small>${label(next)}</span> &rarr;</a>` : "");
-    pager.classList.remove("page-hidden");
-  }
-  document.title = key === "home" ? "Md Al Amin | Computer Vision Researcher"
-    : "Md Al Amin | " + document.querySelector(`#menu a[href="#${key}"]`).textContent;
-  window.scrollTo({ top: 0 });
-}
-/* ---------- Alive: reveal on scroll and count-up numbers ---------- */
-const REVEAL_SEL = ".feat, .tile, .tl-item, .pub, .edu, #more .two > div, .mentee, .chip, .profile-card, .pager a";
-const io = ("IntersectionObserver" in window) ? new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (!e.isIntersecting) return;
-    const el = e.target;
-    const sibs = [...el.parentElement.children];
-    el.style.transitionDelay = Math.min(sibs.indexOf(el), 8) * 0.08 + "s";
-    el.classList.add("in");
-    io.unobserve(el);
-    setTimeout(() => { el.classList.remove("reveal", "in"); el.style.transitionDelay = ""; }, 1500);
-  });
-}, { threshold: 0.12 }) : null;
-function armReveal() {
-  if (!io || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  document.querySelectorAll(REVEAL_SEL).forEach(el => {
-    if (el.closest(".page-hidden") || el.classList.contains("reveal")) return;
-    el.classList.add("reveal"); io.observe(el);
+const navLinks = [...document.querySelectorAll("#menu a")];
+const idToLink = {};
+navLinks.forEach(a => idToLink[a.getAttribute("href").slice(1)] = a);
+if ("IntersectionObserver" in window) {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        navLinks.forEach(a => a.classList.remove("active"));
+        const id = en.target.id === "experience" ? "research" : en.target.id;
+        const link = idToLink[id];
+        if (link) link.classList.add("active");
+      }
+    });
+  }, { rootMargin: "-50% 0px -45% 0px" });
+  ["about", "publications", "research", "experience", "education", "contact"].forEach(id => {
+    const el = document.getElementById(id); if (el) obs.observe(el);
   });
 }
-function countUp() {
-  document.querySelectorAll(".metric b").forEach(b => {
-    const end = parseInt(b.dataset.n || b.textContent, 10); b.dataset.n = end;
-    const t0 = performance.now(), dur = 1400;
-    const step = t => { const k = Math.min((t - t0) / dur, 1); b.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
-    requestAnimationFrame(step);
-  });
-}
-window.addEventListener("hashchange", () => setTimeout(armReveal, 30));
-
-/* ---------- Extra life (skipped when the visitor prefers less motion) ---------- */
-(function () {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const fine = matchMedia("(pointer: fine)").matches;
-
-
-  // Typing effect on the tagline
-  const tg = document.querySelector(".tagline");
-  if (tg) {
-    const full = tg.textContent.trim(); tg.textContent = "";
-    const txt = document.createTextNode(""); tg.append(txt); let i = 0;
-    (function type() { if (i <= full.length) { txt.data = full.slice(0, i++); setTimeout(type, 28); } })();
-  }
-
-  // Wave letters in section titles
-  document.querySelectorAll("section h2").forEach(h => {
-    if (h.closest("#contact")) return;
-    const t = h.textContent; h.textContent = ""; const wrap = document.createElement("span"); h.append(wrap);
-    [...t].forEach((ch, k) => { const s = document.createElement("span"); s.className = "w"; s.textContent = ch === " " ? " " : ch; s.style.animationDelay = (k * 0.06) + "s"; wrap.append(s); });
-  });
-
-
-  // Ripple on click
-  document.addEventListener("pointerdown", e => {
-    const el = e.target.closest(".btn, .tile, .feat, nav ul a, .pager a, .tab");
-    if (!el) return;
-    const r = el.getBoundingClientRect(), s = Math.max(r.width, r.height), rp = document.createElement("span");
-    rp.className = "ripple"; rp.style.width = rp.style.height = s + "px";
-    rp.style.left = (e.clientX - r.left - s / 2) + "px"; rp.style.top = (e.clientY - r.top - s / 2) + "px";
-    if (getComputedStyle(el).position === "static") el.style.position = "relative";
-    el.style.overflow = "hidden"; el.append(rp); setTimeout(() => rp.remove(), 750);
-  });
-
-})();
-window.addEventListener("load", countUp);
-
-window.addEventListener("hashchange", showPage);
-// Always open on the Home page when the site is first loaded
-if (location.hash && location.hash !== "#home") history.replaceState(null, "", location.pathname + location.search);
-showPage();
-armReveal();
-/* ---------- Certificate viewer ---------- */
-(function () {
-  const lb = document.createElement("div"); lb.id = "lightbox";
-  lb.innerHTML = '<button class="x" aria-label="Close">&times;</button><figure><img alt=""><figcaption></figcaption></figure>';
-  document.body.append(lb);
-  const close = () => lb.classList.remove("open");
-  lb.addEventListener("click", e => { if (e.target.tagName !== "IMG") close(); });
-  addEventListener("keydown", e => { if (e.key === "Escape") close(); });
-  document.querySelectorAll(".award").forEach(a => a.querySelector(".award-thumb").addEventListener("click", () => {
-    if (a.classList.contains("noimg")) return;
-    lb.querySelector("img").src = a.querySelector("img").src;
-    lb.querySelector("figcaption").textContent = a.querySelector("figcaption").childNodes[1].textContent;
-    lb.classList.add("open");
-  }));
-})();
 </script>
 </body>
 </html>
